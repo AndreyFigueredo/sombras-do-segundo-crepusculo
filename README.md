@@ -147,6 +147,13 @@ assim como a antiga página de Teste 3D.
   cajado). Arquivos `heroi-*.js` em base64, um por modelo, carregados só ao
   selecionar. Anão e hobbit são porte por escala (o kit gratuito não traz
   anão/hobbit); o Anão Guerreiro reaproveita o modelo do Humano Guerreiro.
+- **Durnhelm, o Anão da Lanterna** (herói, Guardião das Ruínas): modelo
+  **DURNHELM // The Gravefire Lanternkeeper, Atahan3D, CC BY 4.0
+  (Sketchfab)**, otimizado para web e riggado com o esqueleto universal
+  ajustado às proporções de anão, com animações parado/atacar/apanhar/morrer
+  (retarget da Universal Animation Library) embutidas no GLB. Base64 em
+  3 partes `heroi-durnhelm-anao-1/2/3.js`, carga sob demanda. É o padrão de
+  detalhe aprovado pelo Andrey para as criações.
 - **Animações:** Universal Animation Library (Quaternius, CC0) em
   `animacoes3d.js`; todos os modelos compartilham o mesmo rig humanoide.
 - Visualizador com **three.js 0.170.0 embutido** (MIT), sem CDN.

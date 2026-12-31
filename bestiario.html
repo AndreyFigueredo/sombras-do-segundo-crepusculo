@@ -38,6 +38,7 @@
   #fichaDesc { font-size:12.5px; color:#cbbd8f; margin-bottom:6px; }
   #fichaStats { font-size:12.5px; line-height:1.5; color:#f0e2b6; }
   #fichaStats b { color:#ffe9a8; }
+  #fichaCredito { font-size:10.5px; color:#8f8160; margin-top:5px; line-height:1.4; }
   #acoes { position:absolute; right:10px; bottom:10px; z-index:5; display:flex;
     flex-direction:column; gap:6px; }
   .creditos { font-size:10.5px; color:#8f8160; margin-top:14px; line-height:1.5; }
@@ -72,7 +73,8 @@
       <a href="https://quaternius.itch.io/characters-fantasy-races" target="_blank" rel="noopener">Characters: Fantasy Races</a> (elfos, QAL);
       <a href="https://quaternius.itch.io/universal-base-characters" target="_blank" rel="noopener">Universal Base Characters</a> (humanos, CC0);
       <a href="https://quaternius.itch.io/modular-character-outfits-fantasy" target="_blank" rel="noopener">Modular Character Outfits: Fantasy</a> (trajes, CC0).
-      Animações: Universal Animation Library (CC0). Visualizador: three.js (MIT).</p>
+      Animações: Universal Animation Library (CC0). Visualizador: three.js (MIT).
+      Durnhelm — Modelo: DURNHELM // The Gravefire Lanternkeeper, Atahan3D, CC BY 4.0 (Sketchfab).</p>
   </aside>
   <main id="palco">
     <div id="cena"></div>
@@ -82,6 +84,7 @@
       <div id="fichaSub"></div>
       <div id="fichaDesc"></div>
       <div id="fichaStats"></div>
+      <div id="fichaCredito"></div>
     </section>
     <nav id="acoes">
       <button class="btn ativo" data-anim="parado">🧍 Parado</button>
@@ -124,6 +127,7 @@ const HEROIS = [
   { modelo:'humano-guerreiro', nome:'Humano Guerreiro', sub:'Humano · Guerreiro', desc:'Traje de patrulha reforçado, clava de guerra e juramento ao Conselho.', altura:1.78, cor:0xa8bfd4, stats:[45,32,42,42,35,38, 13,4,'—',0,0] },
   { modelo:'elfo-patrulheiro', nome:'Elfo Patrulheiro', sub:'Elfo · Patrulheiro', desc:'Orelhas pontudas sob o capuz, séculos de estrada e olhos que não piscam.', altura:1.82, stats:[40,50,32,35,48,42, 11,2,'—',0,0] },
   { modelo:'humano-guerreiro', nome:'Anão Guerreiro', sub:'Anão · Guerreiro', desc:'Baixo, largo e impossível de derrubar. (Porte ajustado por escala; sem anão gratuito no kit.)', altura:1.38, largura:1.3, cor:0xd8a878, stats:[48,25,50,52,30,45, 16,4,'—',0,0] },
+  { modelo:'durnhelm-anao', partes:3, animacoesProprias:true, nome:'Durnhelm, o Anão da Lanterna', sub:'Anão · Guardião das Ruínas', desc:'Armadura de placas com caveiras douradas, barba trançada e a lanterna verde que nunca apaga nas ruínas.', altura:1.62, credito:'Modelo: DURNHELM // The Gravefire Lanternkeeper, Atahan3D, CC BY 4.0 (Sketchfab)', stats:[52,28,54,56,30,50, 18,6,'—',0,0] },
   { modelo:'hobbit-ladino', nome:'Hobbit Ladino', sub:'Hobbit · Ladino', desc:'Capuz, pés silenciosos e dedos rápidos; ninguém repara até sumir a chave.', altura:1.12, cor:0xc8e0a8, stats:[38,42,28,35,52,40, 10,1,'—',0,0] },
   { modelo:'meio-elfo-mago', nome:'Meio-Elfo Mago', sub:'Meio-Elfo · Mago', desc:'Sangue de dois povos, cajado gasto e o Eco sussurrando nos sonhos.', altura:1.78, cor:0xb8a8e8, mago:true, stats:[30,35,28,32,40,52, 10,1,'—',0,0] },
   { modelo:'humano-mago', nome:'Humano Mago', sub:'Humano · Mago', desc:'Estudioso de Valfenda, capuz levantado contra o vento das ruínas.', altura:1.75, cor:0x7a9cc8, mago:true, stats:[32,38,30,35,36,50, 11,1,'—',0,0] },
@@ -178,6 +182,7 @@ scene.add(anel);
 
 const loader = new GLTFLoader();
 let atual = null, mixer = null, acoes = {}, acaoAtual = null;
+let semRigAtual = false, baseY = 0;
 let animEscolhida = 'parado', clipesUAL = null, legadoCarregado = false;
 window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0 };
 
@@ -214,6 +219,7 @@ function prepararAcoes(clipes, mago) {
   tocar(animEscolhida === 'morrer' ? 'parado' : animEscolhida, false);
 }
 function tocar(id, doUsuario) {
+  if (semRigAtual) id = 'parado'; // sem rig: só balanço leve por código
   if (doUsuario) animEscolhida = id;
   document.querySelectorAll('#acoes .btn').forEach(b =>
     b.classList.toggle('ativo', b.dataset.anim === id));
@@ -239,6 +245,7 @@ function ficha(item, sub) {
     `Armas <b>${s[0]}%</b> · Tiro <b>${s[1]}%</b> · Força <b>${s[2]}%</b> · Resistência <b>${s[3]}%</b><br>` +
     `Agilidade <b>${s[4]}%</b> · Vontade <b>${s[5]}%</b> · Ferimentos <b>${s[6]}</b> · Armadura <b>${s[7]}</b>` +
     (s[10] ? `<br>Medo <b>${s[8]}</b> · Corrupção <b>+${s[9]}</b> · XP <b>${s[10]}</b>` : '');
+  document.getElementById('fichaCredito').textContent = item.credito || '';
 }
 
 const scriptsCarregados = {};
@@ -258,6 +265,11 @@ async function fonteModelo(item) {
   if (item.legado) {
     await carregarScript('./modelos3d.js');
     return window.MODELOS_3D.find(m => m.id === item.modelo).src;
+  }
+  if (item.partes) {
+    for (let i = 1; i <= item.partes; i++)
+      await carregarScript('./heroi-' + item.modelo + '-' + i + '.js');
+    return 'data:model/gltf-binary;base64,' + window.HEROI_PARTES[item.modelo].join('');
   }
   await carregarScript('./heroi-' + item.modelo + '.js');
   return window.HEROI_MODELOS[item.modelo];
@@ -350,8 +362,23 @@ async function mostrar(item, botao) {
       atual.position.set(-centro.x * escala * (item.largura || 1), -caixa.min.y * escala, -centro.z * escala * (item.largura || 1));
       scene.add(atual);
       montarAcessorios(item, escala);
-      const clipes = Object.values(clipesUAL || {});
-      if (clipes.length) prepararAcoes(clipes, item.mago);
+      semRigAtual = !!item.semRig;
+      baseY = atual.position.y;
+      // Sem rig não há atacar/apanhar/morrer de verdade: esconde os botões.
+      document.querySelectorAll('#acoes .btn').forEach(b => {
+        b.style.display = (semRigAtual && b.dataset.anim !== 'parado') ? 'none' : '';
+      });
+      if (semRigAtual) {
+        mixer = null; acoes = {}; acaoAtual = null;
+        tocar('parado', false);
+        window.__bestiario.animacao = 'parado (balanco leve)';
+      } else if (item.animacoesProprias && gltf.animations.length) {
+        // rig próprio: animações embutidas no GLB (retarget da UAL)
+        prepararAcoes(gltf.animations, item.mago);
+      } else {
+        const clipes = Object.values(clipesUAL || {});
+        if (clipes.length) prepararAcoes(clipes, item.mago);
+      }
       const dist = alturaAlvo * (camera.aspect < 1 ? 3.6 : 2.05);
       controls.target.set(0, alturaAlvo * 0.45, 0);
       camera.position.set(dist * 0.5, alturaAlvo * 0.62, dist * 0.86);
@@ -415,6 +442,11 @@ const relogio = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = relogio.getDelta();
   if (mixer) mixer.update(dt);
+  if (semRigAtual && atual) { // respiração/balanço leve, sem fingir animação de rig
+    const t = relogio.elapsedTime;
+    atual.position.y = baseY + Math.sin(t * 1.6) * 0.012;
+    atual.rotation.z = Math.sin(t * 0.8) * 0.008;
+  }
   atualizarAcessorios();
   controls.update();
   renderer.render(scene, camera);
