@@ -101,9 +101,47 @@ game.js                     lógica d100: testes, graus, Destino, combate, salva
 assets.js                   capa do jogo embutida em base64
 audio.js                    narrações embutidas em base64 (carrega em 2º plano)
 README.md                   este arquivo
+teste3d.html                página de teste 3D (visualizador de monstros)
+modelos3d.js                monstros 3D em base64 (Quaternius, QAL)
+three.module.min.js         three.js embutido (MIT) + GLTFLoader.js,
+                            OrbitControls.js, BufferGeometryUtils.js
 ```
 
-Sem bibliotecas externas e sem fontes de internet: depois de carregado, o
-jogo funciona offline. Feito para caber na tela do celular na horizontal
+Sem fontes de internet e sem CDN (o three.js do teste 3D vai embutido no
+repositório): depois de carregado, o jogo funciona offline. Feito para caber na tela do celular na horizontal
 (~800×360) e em telas maiores; em pé, mostra um aviso para virar o celular,
 sem travar o jogo.
+
+## Teste 3D (monstros)
+
+Botão **🧌 Teste 3D** na tela inicial abre `teste3d.html`: visualizador
+giratório (arrastar com o dedo/mouse, pinça ou roda para aproximar) com
+3 monstros — Imp das Ruínas, Puglin Saqueador e Imp Sombrio (variação de
+cor do Imp). É só um teste visual, separado do fluxo da Etapa 1.
+
+- **Fonte:** [Bestiary — Dungeon Monsters Kit](https://quaternius.com/packs/bestiarydungeonmonsterskit.html),
+  por Quaternius, parte gratuita **Standard** (o kit completo tem 7 monstros;
+  a parte gratuita traz Imp e Puglin, cada um com 3 cores). Download oficial
+  gratuito pelo itch.io do autor. Nada foi pago.
+- **Licença:** [QAL v1.0](https://quaternius.com/license.html) — **não é CC0**.
+  Uso gratuito em projeto pessoal, educacional e comercial, sem crédito
+  obrigatório, mas **não pode revender nem redistribuir os modelos soltos**
+  como assets. Por isso eles vivem só dentro do jogo (`modelos3d.js`), com
+  crédito na página de teste.
+- Os modelos vêm com rig humanoide, **sem animações embutidas**; o balanço
+  na página de teste é só um movimento de câmera/modelo para o teste.
+- GLBs otimizados para celular (texturas WebP 512): Imp ~0,8 MB,
+  Puglin ~0,37 MB, Imp Sombrio ~0,8 MB, embutidos em base64 em
+  `modelos3d.js` (~2,5 MB) para o push ser só texto.
+- Visualizador com **three.js 0.170.0 embutido no repositório**
+  (`three.module.min.js`, `GLTFLoader.js`, `OrbitControls.js`,
+  `BufferGeometryUtils.js`, licença MIT) — sem CDN, funciona offline.
+
+### Trocar/adicionar monstros
+
+1. Baixe o modelo da fonte oficial e confira a licença na página do pacote.
+2. Otimize o GLB (ex.: `npx @gltf-transform/cli optimize entrada.glb saida.glb
+   --compress false --texture-compress webp --texture-size 512`).
+3. Converta para base64 e adicione uma entrada em `window.MODELOS_3D`
+   no `modelos3d.js` (`id`, `nome`, `descricao`, `bytes`, `src` data URI).
+   O botão do monstro aparece sozinho na página de teste.
