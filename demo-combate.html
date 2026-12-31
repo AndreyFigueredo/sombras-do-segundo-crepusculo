@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Demo de Combate — Skoll × Chefe Esqueleto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Georgia,serif;color:#e8dcc0}
+#c{position:fixed;inset:0;display:block;touch-action:none}
+#topo{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:14px;padding:10px;pointer-events:none;z-index:5}
+.placa{background:rgba(10,10,16,.72);border:1px solid #8a6d2f;border-radius:10px;padding:7px 12px;min-width:min(38vw,300px);box-shadow:0 4px 18px #000}
+.placa .nome{font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+.placa .pv{font-size:12px;color:#cbbd93}
+.barra{height:10px;background:#2a0f12;border:1px solid #000;border-radius:5px;margin-top:5px;overflow:hidden}
+.barra>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8f1d22,#d64541);transition:width .5s}
+#versus{align-self:center;font-size:20px;color:#c9a44a;text-shadow:0 2px 6px #000}
+#rodape{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;z-index:5}
+#atacar{pointer-events:auto;cursor:pointer;background:linear-gradient(180deg,#5a1418,#38090d);color:#f3e2b3;border:2px solid #c9a44a;border-radius:999px;padding:12px 34px;font:700 17px Georgia,serif;letter-spacing:.08em;box-shadow:0 6px 20px #000}
+#atacar:active{transform:scale(.96)}#atacar:disabled{opacity:.45}
+#dica{font-size:12px;color:#9d9276;text-shadow:0 1px 3px #000}
+#carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#07080d;z-index:9;font-size:18px;letter-spacing:.1em}
+.dano{position:fixed;z-index:6;font:900 30px Georgia,serif;color:#ffd75e;text-shadow:0 2px 0 #7a1000,0 4px 10px #000;pointer-events:none;animation:sobe 1.1s ease-out forwards}
+@keyframes sobe{to{transform:translateY(-64px);opacity:0}}
+@media(max-width:520px){.placa{min-width:36vw;padding:5px 8px}.placa .nome{font-size:11px}#versus{font-size:14px}#atacar{padding:10px 26px;font-size:15px}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="topo">
+ <div class="placa"><div class="nome"><span>🐺 Skoll</span><span class="pv" id="pv-heroi-txt">PV 86/86</span></div><div class="barra"><i id="pv-heroi"></i></div></div>
+ <div id="versus">⚔</div>
+ <div class="placa"><div class="nome"><span>💀 Chefe Esqueleto</span><span class="pv" id="pv-monstro-txt">PV 120/120</span></div><div class="barra"><i id="pv-monstro"></i></div></div>
+</div>
+<div id="rodape"><button id="atacar" disabled>⚔ ATACAR</button><div id="dica">arraste para girar a câmera · sequência automática em loop</div></div>
+<div id="carregando">Carregando combatentes…</div>
+<script>
+const MODELO_SKOLL_PARTES=4;;
+const MODELO_CHEFE_PARTES=10;;
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './GLTFLoader.js';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x07080d); scene.fog=new THREE.Fog(0x07080d,15,36);
+const camera=new THREE.PerspectiveCamera(42,1,.1,60);
+let az=0, pol=1.18, dist=7.2;
+function posicionarCamera(){
+  const alvo=new THREE.Vector3(0,1.05,0);
+  camera.position.set(alvo.x+dist*Math.sin(pol)*Math.sin(az),alvo.y+dist*Math.cos(pol),alvo.z+dist*Math.sin(pol)*Math.cos(az));
+  camera.lookAt(alvo);
+}
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;dist=camera.aspect<1?16:9.6;camera.updateProjectionMatrix();posicionarCamera();}
+addEventListener('resize',resize); resize();
+
+// câmera por arrastar
+let arrastando=false,px=0,py=0;
+canvas.addEventListener('pointerdown',e=>{arrastando=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!arrastando)return;az-=(e.clientX-px)*.008;pol=Math.max(.55,Math.min(1.45,pol-(e.clientY-py)*.005));px=e.clientX;py=e.clientY;posicionarCamera();});
+canvas.addEventListener('pointerup',()=>arrastando=false);
+canvas.addEventListener('wheel',e=>{dist=Math.max(4,Math.min(13,dist+e.deltaY*.01));posicionarCamera();},{passive:true});
+
+// arena
+scene.add(new THREE.HemisphereLight(0x8fa3c7,0x1a1208,.95));
+const lua=new THREE.DirectionalLight(0xbfd0ff,1.6); lua.position.set(-4,7,4); lua.castShadow=true;
+lua.shadow.mapSize.set(1024,1024); lua.shadow.camera.left=-6;lua.shadow.camera.right=6;lua.shadow.camera.top=6;lua.shadow.camera.bottom=-6; scene.add(lua);
+const fogo=new THREE.PointLight(0xff7a2a,18,12,1.8); fogo.position.set(3.4,1.6,-2.4); scene.add(fogo);
+const fogo2=new THREE.PointLight(0xffb03a,10,10,1.8); fogo2.position.set(-3.6,1.3,-2); scene.add(fogo2);
+const focoMonstro=new THREE.SpotLight(0xffd9a0,60,20,.7,.5); focoMonstro.position.set(2,6,5); focoMonstro.target.position.set(2,1,0); scene.add(focoMonstro,focoMonstro.target);
+const focoHeroi=new THREE.SpotLight(0xbcd2ff,35,20,.7,.6); focoHeroi.position.set(-2,6,5); focoHeroi.target.position.set(-2,1,0); scene.add(focoHeroi,focoHeroi.target);
+const chao=new THREE.Mesh(new THREE.CircleGeometry(5.4,48),new THREE.MeshStandardMaterial({color:0x23202a,roughness:.95}));
+chao.rotation.x=-Math.PI/2; chao.receiveShadow=true; scene.add(chao);
+const anel=new THREE.Mesh(new THREE.RingGeometry(3.35,3.5,64),new THREE.MeshBasicMaterial({color:0x8a6d2f,side:THREE.DoubleSide}));
+anel.rotation.x=-Math.PI/2; anel.position.y=.012; scene.add(anel);
+for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=4.6+Math.random()*.7;
+ const pedra=new THREE.Mesh(new THREE.DodecahedronGeometry(.16+Math.random()*.3),new THREE.MeshStandardMaterial({color:0x35313e,roughness:1}));
+ pedra.position.set(Math.cos(a)*r,.12,Math.sin(a)*r);pedra.rotation.set(Math.random()*3,Math.random()*3,0);pedra.castShadow=true;scene.add(pedra);}
+
+function b64buf(b64){const bin=atob(b64),buf=new ArrayBuffer(bin.length),v=new Uint8Array(buf);for(let i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);return buf;}
+const loader=new GLTFLoader();
+function carregar(b64,altura){
+ return new Promise((res,rej)=>loader.parse(b64buf(b64),'',gltf=>{
+  const obj=gltf.scene;
+  const caixa=new THREE.Box3().setFromObject(obj),tam=new THREE.Vector3();caixa.getSize(tam);
+  const esc=altura/Math.max(tam.y,.001); obj.scale.setScalar(esc);
+  const caixa2=new THREE.Box3().setFromObject(obj),centro=new THREE.Vector3();caixa2.getCenter(centro);
+  const grupo=new THREE.Group(); obj.position.set(-centro.x,-caixa2.min.y,-centro.z); grupo.add(obj);
+  obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});
+  const mixer=new THREE.AnimationMixer(obj),acoes={};
+  for(const clip of gltf.animations) acoes[clip.name]=mixer.clipAction(clip);
+  res({grupo,obj,mixer,acoes,atual:null});
+ },rej));
+}
+function tocar(p,nome,loop=true){
+ const a=p.acoes[nome]; if(!a){console.warn('animação não encontrada',nome,Object.keys(p.acoes));return null;}
+ if(p.atual===a&&loop)return a;
+ a.reset(); a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1); a.clampWhenFinished=!loop;
+ if(p.atual&&p.atual!==a){a.crossFadeFrom(p.atual,.22,false);} a.play(); p.atual=a; return a;
+}
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function avancar(p,dx,dur=380){ // investida e volta
+ const x0=p.grupo.position.x,t0=performance.now();
+ return new Promise(res=>{(function passo(t){const k=Math.min(1,(t-t0)/dur),s=Math.sin(k*Math.PI);
+   p.grupo.position.x=x0+dx*s; if(k<1)requestAnimationFrame(passo); else{p.grupo.position.x=x0;res();}})(t0);});
+}
+function numeroDano(xPct,valor,cor='#ffd75e'){
+ const d=document.createElement('div');d.className='dano';d.textContent='-'+valor;d.style.color=cor;
+ d.style.left=xPct+'%';d.style.top='34%';document.body.appendChild(d);setTimeout(()=>d.remove(),1150);
+}
+let pvHeroi=86,pvMonstro=120;
+function barras(){
+ document.getElementById('pv-heroi').style.width=Math.max(0,pvHeroi/86*100)+'%';
+ document.getElementById('pv-monstro').style.width=Math.max(0,pvMonstro/120*100)+'%';
+ document.getElementById('pv-heroi-txt').textContent='PV '+Math.max(0,pvHeroi)+'/86';
+ document.getElementById('pv-monstro-txt').textContent='PV '+Math.max(0,pvMonstro)+'/120';
+}
+
+let heroi,monstro,ocupado=false;
+const btn=document.getElementById('atacar');
+async function ataqueHeroi(){
+ if(ocupado)return; ocupado=true; btn.disabled=true;
+ const skill=['94011103Skill','94011102Skill','94011105Skill'].find(n=>heroi.acoes[n]);
+ const a=tocar(heroi,skill,false); const dur=a?a.getClip().duration*1000:1200;
+ avancar(heroi,1.15,Math.min(650,dur*.75));
+ await espera(dur*.48);
+ tocar(monstro,'TillagemonBoss01_Damage_Weak_01',false);
+ const dano=11+Math.floor(Math.random()*7); pvMonstro-=dano; barras(); numeroDano(66,dano);
+ await espera(Math.max(350,dur*.52));
+ tocar(heroi,'Idle'); tocar(monstro,'TillagemonBoss01_Battle_Stand');
+ ocupado=false; btn.disabled=false;
+}
+async function ataqueMonstro(){
+ if(ocupado)return; ocupado=true; btn.disabled=true;
+ const nome=['TillagemonBoss01_Attack_Base_01','TillagemonBoss01_Attack_Base_03','TillagemonBoss01_Attack_Base_05'].find(n=>monstro.acoes[n]);
+ const a=tocar(monstro,nome,false); const dur=a?a.getClip().duration*1000:1400;
+ avancar(monstro,-1.05,Math.min(700,dur*.75));
+ await espera(dur*.5);
+ tocar(heroi,'94011110Channel',false); avancar(heroi,-.35,420);
+ const dano=8+Math.floor(Math.random()*6); pvHeroi-=dano; barras(); numeroDano(26,dano,'#ff8a7a');
+ await espera(Math.max(350,dur*.5));
+ tocar(monstro,'TillagemonBoss01_Battle_Stand'); tocar(heroi,'Idle');
+ ocupado=false; btn.disabled=false;
+}
+btn.addEventListener('click',ataqueHeroi);
+
+
+async function carregarPartes(nome,total,altura){
+ let b64='';
+ for(let i=1;i<=total;i++){
+  document.getElementById('carregando').textContent='Carregando combatentes… '+nome+' '+i+'/'+total;
+  await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='demo-'+nome+'-'+i+'.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+  b64+=window.__DEMO_PARTES[nome+'-'+i]; delete window.__DEMO_PARTES[nome+'-'+i];
+ }
+ return carregar(b64,altura);
+}
+
+(async()=>{
+ try{
+  [heroi,monstro]=await Promise.all([carregarPartes('skoll',MODELO_SKOLL_PARTES,1.95),carregarPartes('chefe',MODELO_CHEFE_PARTES,2.5)]);
+  heroi.grupo.position.set(-2.05,0,0); heroi.grupo.rotation.y=Math.PI/2;   // de frente para o monstro
+  monstro.grupo.position.set(2.05,0,0); monstro.grupo.rotation.y=-Math.PI/2; // de frente para o herói
+  monstro.obj.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){o.material=o.material.clone();o.material.emissive=new THREE.Color(0x2a0f08);}});
+  scene.add(heroi.grupo,monstro.grupo);
+  tocar(heroi,'Idle'); tocar(monstro,'TillagemonBoss01_Battle_Stand');
+  document.getElementById('carregando').remove(); btn.disabled=false; barras();
+  window.__demoPronta=true;window.__heroi=heroi;window.__monstro=monstro;window.__THREE=THREE;
+  // sequência automática em loop
+  (async()=>{if(new URLSearchParams(location.search).has('manual'))return;await espera(1600);while(true){
+    if(pvMonstro<=18||pvHeroi<=14){pvMonstro=120;pvHeroi=86;barras();}
+    await ataqueHeroi(); await espera(900);
+    await ataqueMonstro(); await espera(1400);
+  }})();
+ }catch(e){document.getElementById('carregando').textContent='Erro ao carregar: '+e.message;console.error(e);}
+})();
+
+const relogio=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(relogio.getDelta(),.05);
+ if(heroi)heroi.mixer.update(dt); if(monstro)monstro.mixer.update(dt);
+ fogo.intensity=16+Math.sin(performance.now()*.011)*3; renderer.render(scene,camera);})();
+</script></body></html>
