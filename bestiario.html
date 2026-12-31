@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="data:,">
-<title>Bestiário — As Sombras do Segundo Crepúsculo</title>
+<title>Heróis e Monstros — As Sombras do Segundo Crepúsculo</title>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { height:100%; overflow:hidden; background:#0d0b07; color:#f0e2b6;
@@ -67,8 +67,8 @@
 <body>
 <div id="app">
   <aside id="painel">
-    <h1>📖 Bestiário<small>17 modelos da biblioteca · patente/papel a definir<br>arraste o modelo para girar</small></h1>
-    <a class="btn voltar" href="./index.html">← Voltar ao jogo</a>
+    <h1>⚔️ Heróis e Monstros<small>17 modelos · foco em animação · patente/papel a definir<br>arraste o modelo para girar</small></h1>
+    <a class="btn voltar" href="./demo-combate.html">⚔️ Demo de combate</a>
     <nav class="abas">
       <button class="btn ativo" id="abaHerois">⚔️ Heróis</button>
       <button class="btn" id="abaMonstros">🧌 Monstros</button>
@@ -112,34 +112,30 @@ const HEROIS = [
     desc:'Armadura de placas com caveiras douradas, barba trançada e a lanterna verde que nunca apaga nas ruínas.',
     credito:'Modelo: DURNHELM // The Gravefire Lanternkeeper, Atahan3D, CC BY 4.0 (Sketchfab)',
     stats:[52,28,54,56,30,50,18,6] },
-  { modelo:'cavaleiro-leao', partes:3, nome:'Cavaleiro Leão',
-    sub:'Herói cavaleiro — papel [definir]', altura:1.95, movimento:'sem',
+  { modelo:'cavaleiro-leao', partes:4, nome:'Cavaleiro Leão',
+    sub:'Herói cavaleiro — papel [definir]', altura:1.95, movimento:'animado',
     desc:'Juba em camadas, armadura completa e capa vermelha com o brasão do leão.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[55,30,58,52,38,55,20,6] },
-  { modelo:'patrulheiro-lobo', partes:3, nome:'Patrulheiro Lobo',
-    sub:'Herói patrulheiro/arqueiro — papel [definir]', altura:1.85, movimento:'sem',
+  { modelo:'patrulheiro-lobo', partes:4, nome:'Patrulheiro Lobo',
+    sub:'Herói patrulheiro/arqueiro — papel [definir]', altura:1.85, movimento:'animado',
     desc:'Arqueiro lobo de cores terrosas, flechas e fivelas de detalhe fino.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[42,58,40,42,52,45,15,3] },
-  { modelo:'general-lobo', partes:3, nome:'General Lobo',
-    sub:'Heroína general — papel [definir]', altura:1.85, movimento:'sem',
+  { modelo:'general-lobo', partes:4, nome:'General Lobo',
+    sub:'Heroína general — papel [definir]', altura:1.85, movimento:'animado',
     desc:'Ornamentos dourados e porte de comando; a mais colorida da biblioteca.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[52,40,48,48,46,58,18,5] },
   { modelo:'druida-elfo', partes:3, nome:'Druida Elfo',
-    sub:'Herói druida elfo — papel [definir]', altura:1.8, movimento:'sem',
+    sub:'Herói druida elfo — papel [definir]', altura:1.8, movimento:'animado',
     desc:'Druida élfico de traços suaves, ligado às raízes e ao Eco.',
     credito:'Modelo: Androgynous Elf Druid, noobozkurt, CC0 (Sketchfab)', stats:[35,38,32,38,44,55,14,2] },
   { modelo:'mago-elfo', partes:3, nome:'Mago Elfo',
-    sub:'Herói mago elfo — papel [definir]', altura:1.8, movimento:'sem',
+    sub:'Herói mago elfo — papel [definir]', altura:1.8, movimento:'animado',
     desc:'Cajado com cristal e vestes limpas de estudioso de Valfenda.',
     credito:'Modelo: Elf Mage, noobozkurt, CC0 (Sketchfab)', stats:[32,40,30,35,42,58,13,2] },
-  { modelo:'assassina-elfa-negra', partes:3, nome:'Assassina Elfa Negra',
-    sub:'Heroína assassina — papel [definir]', altura:1.78, movimento:'sem',
+  { modelo:'assassina-elfa-negra', partes:5, nome:'Assassina Elfa Negra',
+    sub:'Heroína assassina — papel [definir]', altura:1.78, movimento:'animado',
     desc:'Capuz, trança e silhueta de lâmina: ninguém repara até ser tarde.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[55,48,38,40,60,45,15,3] },
-  { modelo:'skoll', partes:4, nome:'Skoll',
-    sub:'Lobo de duas cabeças — papel [definir]', altura:1.95, movimento:'animado',
-    desc:'Metade branco, metade preto com dourado. Duas cabeças, uma só fome.',
-    credito:'Modelo: Skoll, Witsanu Superball, CC BY 4.0 (Sketchfab)', stats:[58,25,62,55,55,50,24,3] }
 ];
 const MONSTROS = [
   { modelo:'imp', legado:true, nome:'Imp das Ruínas',
@@ -147,43 +143,49 @@ const MONSTROS = [
     desc:'Criatura do Eco, clava na mão. Sozinho é pouco; em bando, arranca olhos.',
     credito:'Modelo: Quaternius, Bestiary Dungeon Monsters (QAL); animações UAL CC0',
     stats:[30,25,25,28,40,30,6,0] },
-  { modelo:'cavaleiro-esqueleto', partes:2, nome:'Cavaleiro Esqueleto',
-    sub:'Monstro patente alta — [definir]', altura:1.9, movimento:'sem',
+  { modelo:'cavaleiro-esqueleto', partes:4, nome:'Cavaleiro Esqueleto',
+    sub:'Monstro patente alta — [definir]', altura:1.9, movimento:'animado',
     desc:'Armadura desgastada, capa azul esfarrapada, escudo quebrado e olhos azuis brilhantes.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[55,30,52,50,38,55,22,6] },
-  { modelo:'chefe-esqueleto', partes:10, nome:'Chefe Esqueleto',
+  { modelo:'chefe-esqueleto', partes:14, nome:'Chefe Esqueleto',
     sub:'Chefe — [definir]', altura:2.5, movimento:'animado',
     desc:'Criatura ensanguentada com forcado, estrutura de madeira e correntes nas costas. Cara de chefe de verdade.',
     credito:'Modelo: Tillagemon Boss Skeleton, Vasian-Digital3D, CC BY 4.0 (Sketchfab)',
     stats:[62,35,65,60,45,62,34,5] },
   { modelo:'massa-de-carne', partes:2, nome:'Massa de Carne Viva',
-    sub:'Criatura de horror orgânica — [definir]', altura:1.7, movimento:'parcial',
+    sub:'Criatura de horror orgânica — [definir]', altura:1.7, movimento:'animado',
     desc:'Massa rosa de veias e tentáculos com raízes de garras. Pulsa. Respira.',
     credito:'Modelo: Living Flesh Blob, Yury Misiyuk, CC BY 4.0 (Sketchfab)', stats:[45,20,55,58,25,40,28,2] },
-  { modelo:'patrick', partes:1, nome:'Patrick',
-    sub:'Criatura de horror — [definir]', altura:1.75, movimento:'sem',
+  { modelo:'patrick', partes:2, nome:'Patrick',
+    sub:'Criatura de horror — [definir]', altura:1.75, movimento:'animado',
     alerta:'⚠️ lembra personagem de desenho — risco no jogo público',
     desc:'Camisa deformada com uma boca de dentes sangrando no peito.',
     credito:'Modelo: Chd1_Patrick, tamko_dmitry, CC BY 4.0 (Sketchfab)', stats:[50,20,52,48,35,42,24,1] },
-  { modelo:'guerreiro-lobisomem', partes:3, nome:'Guerreiro Lobisomem',
-    sub:'Monstro/herói lobisomem — [definir]', altura:2.0, movimento:'sem',
+  { modelo:'guerreiro-lobisomem', partes:5, nome:'Guerreiro Lobisomem',
+    sub:'Monstro lobisomem — patente [definir]', altura:2.0, movimento:'animado',
+    alerta:'⚠️ origem/licença a confirmar',
     desc:'Silhueta forte, armadura com desgaste e garras de guerra.',
     credito:'USDZ enviado pelo Andrey — origem/licença a confirmar', stats:[58,25,64,58,50,45,26,4] },
-  { modelo:'dragao', partes:3, nome:'Dragão',
-    sub:'Monstro dragão alado — [definir]', altura:2.6, movimento:'sem',
-    desc:'Escamas, asas rasgadas e musculatura: o mais detalhado da biblioteca. Pose T — falta animar.',
+  { modelo:'dragao', partes:4, nome:'Dragão',
+    sub:'Monstro dragão alado — [definir]', altura:2.6, movimento:'animado',
+    alerta:'⚠️ licença a conferir',
+    desc:'Escamas, asas rasgadas e musculatura: o mais detalhado da biblioteca. Animado: parado, atacar, apanhar e morrer.',
     credito:'Modelo: Dragon Character 3d, Oscar Creativo (licença a conferir)', stats:[68,55,75,72,48,70,40,8] },
-  { modelo:'esqueleto-de-fogo', partes:3, nome:'Esqueleto de Fogo',
-    sub:'Monstro esqueleto — [definir]', altura:1.85, movimento:'sem',
+  { modelo:'esqueleto-de-fogo', partes:4, nome:'Esqueleto de Fogo',
+    sub:'Monstro esqueleto — [definir]', altura:1.85, movimento:'animado',
     alerta:'⚠️ asset do jogo Bonelab',
     desc:'Esqueleto com brilho emissivo de fogo nas juntas.',
     credito:'Modelo: Fire Skeleton from bonelab, Gojiram, CC BY 4.0 (Sketchfab)', stats:[52,35,48,45,42,48,20,3] },
-  { modelo:'argus', partes:3, nome:'Argus',
+  { modelo:'argus', partes:4, nome:'Argus',
     sub:'Monstro de muitos olhos — [definir]', altura:2.1, movimento:'animado',
     alerta:'⚠️ asset de Age of Mythology Retold',
     desc:'Gigante coberto de olhos; enxerga o grupo antes de o grupo enxergar ele.',
     credito:'Modelo: AOMRetold - Argus Monster, Otherspectre, CC BY 4.0 (Sketchfab)',
-    stats:[60,45,68,65,35,55,36,4] }
+    stats:[60,45,68,65,35,55,36,4] },
+  { modelo:'skoll', partes:5, nome:'Skoll',
+    sub:'Monstro lobo de duas cabeças — patente [definir]', altura:1.95, movimento:'animado',
+    desc:'Metade branco, metade preto com dourado. Duas cabeças, uma só fome.',
+    credito:'Modelo: Skoll, Witsanu Superball, CC BY 4.0 (Sketchfab)', stats:[58,25,62,55,55,50,24,3] }
 ];
 
 const estado = document.getElementById('estado');
