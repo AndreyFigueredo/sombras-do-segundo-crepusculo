@@ -18,6 +18,75 @@
     z-index:60; background:rgba(10,12,20,.92); border:1px solid #c9a227; color:#f0e2b6;
     padding:6px 14px; border-radius:999px; font-size:13px; display:none; white-space:nowrap;
     box-shadow:0 4px 18px rgba(0,0,0,.6); }
+
+  /* ---------- sistema d100: ficha, pistas, destino, sigilo ---------- */
+  #hudCena { position:absolute; top:calc(2vmin + 7vmin); left:3vmin; z-index:5; display:flex; gap:1vmin; flex-wrap:wrap; }
+  .hudChip { background:rgba(10,12,20,.88); border:1px solid #8a6d1f; color:#f0e2b6; border-radius:999px;
+    padding:.5vmin 1.8vmin; font-size:2.1vmin; }
+  .hudChip b { color:#ffd76a; font-weight:normal; }
+  .hudChip.perigo { border-color:#a52a12; color:#ffb59a; }
+  .fichaGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2vmin; }
+  .caracLinha { display:flex; justify-content:space-between; padding:.55vmin 0; border-bottom:1px dotted #3d3520; font-size:2.3vmin; }
+  .caracLinha b { color:#ffe9a8; font-weight:normal; }
+  .caracLinha button, .compraBtn { background:#5a4714; border:1px solid #c9a227; color:#ffe9a8; border-radius:6px;
+    padding:.4vmin 1.6vmin; font-size:2vmin; margin-left:1vmin; }
+  .compraBtn:disabled, .caracLinha button:disabled { opacity:.4; }
+  .pista { border-left:3px solid #c9a227; padding:.6vmin 0 .6vmin 1.6vmin; margin-bottom:1.4vmin; }
+  .pista b { color:#ffe9a8; font-weight:normal; font-size:2.4vmin; }
+  .pista p { font-size:2.1vmin; color:#cbbd93; }
+  .barraSigilo { height:1.6vmin; min-height:8px; background:#241a08; border:1px solid #8a6d1f; border-radius:99px; overflow:hidden; }
+  .barraSigilo i { display:block; height:100%; background:linear-gradient(90deg,#7fae5a,#c9d45a); transition:width .5s; }
+  #destinoBotoes { display:flex; gap:1.2vmin; flex-wrap:wrap; margin-top:1.6vmin; }
+  .btnDestino { background:linear-gradient(180deg,#3d2c5e,#241a3d); border:1px solid #9a7fd4; color:#e6dcff;
+    border-radius:8px; padding:1.2vmin 2.2vmin; font-size:2.4vmin; }
+  .btnDestino:disabled { opacity:.4; }
+  /* dados percentuais: dezena + unidade */
+  #dados100 { display:flex; gap:2.4vmin; }
+  .dado10 { width:19vmin; height:19vmin; min-width:96px; min-height:96px; position:relative;
+    filter:drop-shadow(0 10px 24px rgba(0,0,0,.8)); }
+  .dado10 .face { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:7.4vmin; color:#ffe9a8; font-weight:bold;
+    background:radial-gradient(circle at 38% 30%, #5e2430, #2a0f16 72%);
+    clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
+  .dado10.unidade .face { background:radial-gradient(circle at 38% 30%, #24405e, #101c2a 72%); }
+  .dado10.rolando { animation:rolar .55s ease-out; }
+  .aTipo.meiaT { color:#8fd48a; } .aTipo.completaT { color:#ffb13a; } .aTipo.reacaoT { color:#9a7fd4; }
+  #reacaoCaixa { position:absolute; left:50%; bottom:calc(max(17vmin,84px) + 9vmin); transform:translateX(-50%); z-index:12;
+    background:rgba(10,8,18,.96); border:1px solid #9a7fd4; border-radius:12px; padding:1.8vmin 2.4vmin; text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.85); display:none; max-width:92vw; }
+  #reacaoCaixa.mostrar { display:block; }
+  #reacaoCaixa p { font-size:2.6vmin; color:#f0e6ff; margin-bottom:1.2vmin; }
+  #reacaoCaixa button { margin:0 .6vmin; }
+
+
+  /* ---------- criador visual 2D em camadas ---------- */
+  #criadorVisual { display:flex; gap:2.4vmin; align-items:flex-start; margin-bottom:2.6vmin; flex-wrap:wrap; }
+  #bonecoCaixa { flex:0 0 auto; width:min(300px,44vw); border:1px solid #8a6d1f; border-radius:12px;
+    background:radial-gradient(90% 90% at 50% 18%, #2c3550 0%, #12141f 70%); padding:1.4vmin; text-align:center; }
+  #bonecoCaixa svg { width:100%; height:auto; max-height:52vmin; display:block; }
+  #bonecoNome { font-size:2.6vmin; color:#ffe9a8; margin-top:.6vmin; }
+  #controlesVisual { flex:1 1 320px; min-width:min(320px,86vw); }
+  .linhaVisual { display:flex; align-items:center; gap:.8vmin; flex-wrap:wrap; margin-bottom:1.3vmin; }
+  .linhaVisual .rotulo { flex:0 0 118px; font-size:2.2vmin; color:#c9a227; letter-spacing:.04em; }
+  .opcaoVisual { background:rgba(24,20,12,.9); border:1px solid #3d3520; color:#e8dcc0; border-radius:999px;
+    padding:.7vmin 1.8vmin; font-size:2.2vmin; }
+  .opcaoVisual.sel { border-color:#e6c65a; background:rgba(66,52,18,.95); color:#ffe9a8; }
+  .amostraCor { width:5.2vmin; height:5.2vmin; min-width:30px; min-height:30px; border-radius:50%;
+    border:2px solid #3d3520; padding:0; }
+  .amostraCor.sel { border-color:#ffe9a8; box-shadow:0 0 0 2px #8a6d1f, 0 0 10px rgba(230,198,90,.7); }
+  #btnAleatorio { margin-top:.6vmin; }
+  .retratoFicha { text-align:center; }
+  .retratoFicha svg { width:min(210px,52vw); height:auto; }
+  .companhiaRetratos { display:flex; gap:2vmin; justify-content:center; }
+  .companhiaRetratos figure { text-align:center; width:42%; }
+  .companhiaRetratos svg { width:100%; height:auto; }
+  .companhiaRetratos figcaption { font-size:2.2vmin; color:#ffe9a8; }
+  #retratoCena { width:11vmin; height:11vmin; min-width:52px; min-height:52px; border-radius:50%;
+    border:2px solid #c9a227; overflow:hidden; background:radial-gradient(circle at 50% 30%, #2c3550, #12141f);
+    flex:0 0 auto; }
+  #retratoCena svg { width:100%; height:100%; display:block; }
+  #cenaTituloCaixa { display:flex; gap:1.6vmin; align-items:center; }
+
   @media (orientation: portrait) { #avisoGirar { display:block; } }
 
   /* ---------- tela inicial ---------- */
@@ -314,7 +383,7 @@
   <div id="capaVelo"></div>
   <button id="btnSomInicio" class="btnIcone" title="Som ligado/desligado">♪</button>
   <div id="inicioConteudo">
-    <div class="selo">Terra-média · Campanha de D&amp;D</div>
+    <div class="selo">Terra-média · Investigação sombria d100</div>
     <h1 class="titulo">As Sombras do<br>Segundo Crepúsculo</h1>
     <div class="subtitulo">“Quando uma voz esquecida começa a chamar sob as raízes das
       Montanhas Sombrias, antigos juramentos se partem.”</div>
@@ -323,9 +392,10 @@
       <button class="btnMenu" id="btnNovo">Novo jogo<small>criar herói e começar a Sessão 1</small></button>
       <button class="btnMenu" id="btnCampanha">Campanha<small>os 4 arcos e as 15 sessões</small></button>
       <button class="btnMenu" id="btnDiarioInicio">Diário e marcas do mundo<small>facções, relógios e decisões</small></button>
+      <button class="btnMenu" id="btnFichaInicio">Ficha e pistas<small>características %, perícias, Destino, Sigilo</small></button>
     </nav>
   </div>
-  <div id="inicioRodape">Níveis 1–12 · 15 sessões · história narrada<br>Material original de fã, inspirado em Tolkien e D&amp;D</div>
+  <div id="inicioRodape">Sistema d100 · graus de sucesso · Destino, Corrupção e Sigilo<br>Material original de fã, inspirado em Tolkien</div>
 </section>
 
 <!-- ================= CAMPANHA ================= -->
@@ -342,13 +412,20 @@
   <button class="voltar" data-voltar>← Voltar</button>
   <h2>Crie o seu herói</h2>
   <p class="intro">Décadas depois da queda de Sauron, Valfenda chama quem ainda ousa responder.
-    Maereth, a escriba élfica, e Barin, o guerreiro anão, lutarão ao seu lado.</p>
+    Características em %: no teste, role d100 e tire igual ou abaixo do alvo. Maereth e Barin lutam ao seu lado — e o Destino é escasso.</p>
   <div class="grupoEscolha">
     <h3>Nome do herói</h3>
     <input id="nomeHeroi" class="campoNome" maxlength="24" placeholder="Ex.: Dambildor" autocomplete="off">
   </div>
+  <div class="grupoEscolha"><h3>Aparência — 2D em camadas</h3>
+    <div id="criadorVisual">
+      <div id="bonecoCaixa"><div id="boneco"></div><div id="bonecoNome"></div></div>
+      <div id="controlesVisual"></div>
+    </div>
+  </div>
   <div class="grupoEscolha"><h3>Povo</h3><div class="cartoes" id="cartoesPovos"></div></div>
-  <div class="grupoEscolha"><h3>Classe</h3><div class="cartoes" id="cartoesClasses"></div></div>
+  <div class="grupoEscolha"><h3>Origem</h3><div class="cartoes" id="cartoesOrigens"></div></div>
+  <div class="grupoEscolha"><h3>Carreira</h3><div class="cartoes" id="cartoesCarreiras"></div></div>
   <div id="resumoHeroi"></div>
   <button class="btnGrande" id="btnComecar">Começar a Sessão 1 — O mensageiro que não lembrava</button>
 </section>
@@ -361,19 +438,31 @@
   <div class="diarioGrid" id="diarioConteudo"></div>
 </section>
 
+
+<!-- ================= FICHA / PISTAS / AVANÇOS ================= -->
+<section id="telaFicha" class="tela painel">
+  <button class="voltar" data-voltar>← Voltar</button>
+  <h2 id="fichaTitulo">Ficha da companhia</h2>
+  <p class="intro">Características em %, perícias, Ferimentos, Pontos de Destino, Sigilo da missão e quadro de pistas.</p>
+  <div class="fichaGrid" id="fichaConteudo"></div>
+</section>
+
 <!-- ================= CENA NARRATIVA ================= -->
 <section id="telaCena" class="tela">
   <div id="cenario"></div>
   <div id="cenaVelo"></div>
   <div id="cenaTopo">
-    <h2 id="cenaTitulo"><small id="cenaSessao">Sessão 1</small><span id="cenaNome"></span></h2>
+    <div id="cenaTituloCaixa"><div id="retratoCena" title="Seu personagem"></div>
+    <h2 id="cenaTitulo"><small id="cenaSessao">Sessão 1</small><span id="cenaNome"></span></h2></div>
     <div class="cenaBotoes">
       <button class="btnIcone" id="btnOuvir" title="Ouvir a narração de novo">↻</button>
       <button class="btnIcone" id="btnSomCena" title="Som ligado/desligado">♪</button>
+      <button class="btnIcone" id="btnFichaCena" title="Ficha e pistas">▦</button>
       <button class="btnIcone" id="btnDiarioCena" title="Diário e marcas do mundo">✎</button>
       <button class="btnIcone" id="btnMenuCena" title="Voltar ao menu (o jogo fica salvo)">⌂</button>
     </div>
   </div>
+  <div id="hudCena"></div>
   <div id="cenaCaixa">
     <div id="cenaTexto"></div>
     <div id="resultadoTeste"></div>
@@ -407,6 +496,7 @@
     <div class="mmNome">Pátio de<br>Valfenda</div>
   </div>
   <div id="inimigos"></div>
+  <div id="reacaoCaixa"></div>
   <div id="registro"></div>
   <div id="barraCombate">
     <div id="retratoAtivo">
@@ -417,7 +507,7 @@
     <div id="centroBarra">
       <div id="abas">
         <button class="aba sel" data-aba="comum">Comum</button>
-        <button class="aba" data-aba="classe">Classe</button>
+        <button class="aba" data-aba="carreira">Carreira</button>
         <button class="aba" data-aba="itens">Itens</button>
       </div>
       <div id="hotbar"></div>
@@ -439,8 +529,10 @@
   <button class="btnGrande" id="btnFimCampanha" style="margin-left:1.4vmin">Ver a campanha</button>
 </section>
 
-<div id="dadoCaixa"><div id="dado"><div class="face" id="dadoFace">20</div></div>
-  <div id="dadoLegenda"></div></div>
+<div id="dadoCaixa"><div id="dados100">
+  <div class="dado10" id="dadoDezena"><div class="face" id="faceDezena">00</div></div>
+  <div class="dado10 unidade" id="dadoUnidade"><div class="face" id="faceUnidade">0</div></div>
+</div><div id="dadoLegenda"></div></div>
 <div id="avisoGirar">⟳ Vire o celular para jogar na horizontal</div>
 
 <script src="assets.js"></script>
