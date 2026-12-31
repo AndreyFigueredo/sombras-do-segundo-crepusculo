@@ -39,8 +39,8 @@ pelo navegador do celular, sem computador:
 
 1. Abra o repositório no GitHub pelo celular e entre no arquivo que quer mudar.
 2. Toque no lápis (editar), faça a alteração e confirme em **Commit changes**.
-3. O GitHub Actions publica sozinho no GitHub Pages em ~1 minuto
-   (workflow em `.github/workflows/pages.yml`). É só recarregar o link do jogo.
+3. O GitHub Pages publica sozinho a partir da branch `main` em ~1 minuto.
+   É só recarregar o link do jogo: https://andreyfigueredo.github.io/sombras-do-segundo-crepusculo/
 
 ### Onde mexer para cada coisa
 
@@ -68,7 +68,6 @@ data.js                     dados da campanha: arcos, sessões, facções, cenas
 game.js                     lógica: cenas, testes, combate, salvamento
 assets.js                   capa do jogo embutida em base64
 audio.js                    narrações embutidas em base64 (carrega em 2º plano)
-.github/workflows/pages.yml publicação automática no GitHub Pages
 README.md                   este arquivo
 ```
 
