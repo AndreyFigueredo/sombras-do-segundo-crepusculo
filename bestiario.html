@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Bestiário por patente — As Sombras do Segundo Crepúsculo</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; overflow:hidden; background:#0d0b07; color:#f0e2b6;
+    font-family:Georgia,'Times New Roman',serif; }
+  #app { display:flex; height:100%; }
+  #painel { width:min(250px,40vw); flex:0 0 auto; overflow-y:auto; padding:10px;
+    background:rgba(18,14,8,.97); border-right:1px solid #4a3d1c; z-index:6; }
+  #painel h1 { font-size:19px; color:#e6c65a; letter-spacing:.03em; }
+  #painel h1 small { display:block; font-size:11.5px; color:#cbbd8f; font-weight:normal; margin:2px 0 8px; }
+  .voltar { display:inline-block; margin-bottom:10px; }
+  .btn { background:rgba(24,20,12,.92); border:1px solid #8a6d1f; color:#f0e2b6;
+    border-radius:8px; padding:7px 10px; font:inherit; font-size:13.5px; cursor:pointer;
+    text-decoration:none; }
+  .btn:active, .btn.ativo { border-color:#e6c65a; background:#4a3d1c; }
+  .abas { display:flex; gap:6px; margin-bottom:8px; }
+  .abas .btn { flex:1; }
+  h2.secao { font-size:13px; color:#e6c65a; margin:12px 0 5px; letter-spacing:.05em;
+    text-transform:uppercase; border-bottom:1px solid #4a3d1c; padding-bottom:3px; }
+  .item { display:block; width:100%; text-align:left; margin:4px 0; }
+  .item small { display:block; color:#cbbd8f; font-size:11px; }
+  #palco { position:relative; flex:1; min-width:0; }
+  #cena { position:absolute; inset:0; touch-action:none; }
+  #cena canvas { display:block; }
+  #estado { position:absolute; inset:0; z-index:4; display:flex; align-items:center;
+    justify-content:center; font-size:16px; color:#e6c65a; text-shadow:0 2px 8px #000;
+    pointer-events:none; text-align:center; padding:20px; }
+  #ficha { position:absolute; left:10px; bottom:10px; z-index:5; max-width:min(340px,62vw);
+    background:rgba(14,11,6,.88); border:1px solid #8a6d1f; border-radius:10px; padding:9px 12px; }
+  #fichaNome { font-size:19px; color:#ffe9a8; }
+  #fichaSub { font-size:12.5px; color:#e6c65a; margin-bottom:4px; }
+  #fichaDesc { font-size:12.5px; color:#cbbd8f; margin-bottom:6px; }
+  #fichaStats { font-size:12.5px; line-height:1.5; color:#f0e2b6; }
+  #fichaStats b { color:#ffe9a8; }
+  #acoes { position:absolute; right:10px; bottom:10px; z-index:5; display:flex;
+    flex-direction:column; gap:6px; }
+  .creditos { font-size:10.5px; color:#8f8160; margin-top:14px; line-height:1.5; }
+  .creditos a { color:#b39b55; }
+  @media (max-height:500px) {
+    #fichaDesc { display:none; }
+    #fichaNome { font-size:16px; }
+    #fichaStats { font-size:11.5px; line-height:1.4; }
+    .btn { padding:5px 8px; font-size:12.5px; }
+  }
+  @media (max-width:560px) {
+    #painel { width:42vw; }
+    #ficha { max-width:54vw; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="painel">
+    <h1>📖 Bestiário<small>monstros por patente · heróis por raça e carreira<br>arraste o modelo para girar</small></h1>
+    <a class="btn voltar" href="./index.html">← Voltar ao jogo</a>
+    <nav class="abas">
+      <button class="btn ativo" id="abaMonstros">🧌 Monstros</button>
+      <button class="btn" id="abaHerois">⚔️ Heróis</button>
+    </nav>
+    <div id="lista"></div>
+    <p class="creditos">Modelos gratuitos: <a href="https://quaternius.com/packs/ultimatemonsters.html" target="_blank" rel="noopener">Quaternius — Ultimate Monsters</a> (CC0, via Poly Pizza);
+      <a href="https://quaternius.com/packs/bestiarydungeonmonsterskit.html" target="_blank" rel="noopener">Quaternius — Bestiary</a> (Imp/Puglin, QAL);
+      <a href="https://kaylousberg.itch.io/kaykit-adventurers" target="_blank" rel="noopener">KayKit Adventurers e Skeletons</a> de Kay Lousberg (CC0).
+      Animações do Imp/Puglin: Quaternius Universal Animation Library (CC0). Visualizador: three.js (MIT).</p>
+  </aside>
+  <main id="palco">
+    <div id="cena"></div>
+    <div id="estado">Carregando…</div>
+    <section id="ficha">
+      <div id="fichaNome">…</div>
+      <div id="fichaSub"></div>
+      <div id="fichaDesc"></div>
+      <div id="fichaStats"></div>
+    </section>
+    <nav id="acoes">
+      <button class="btn ativo" data-anim="parado">🧍 Parado</button>
+      <button class="btn" data-anim="atacar">⚔️ Atacar</button>
+      <button class="btn" data-anim="apanhar">💥 Apanhar</button>
+      <button class="btn" data-anim="morrer">💀 Morrer</button>
+    </nav>
+  </main>
+</div>
+
+<script src="./bestiario-modelos-1.js"></script>
+<script src="./bestiario-modelos-2.js"></script>
+<script src="./bestiario-modelos-3.js"></script>
+<script src="./animacoes3d.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './GLTFLoader.js';
+import { OrbitControls } from './OrbitControls.js';
+
+// Ficha curta d100. Escala: I fraco em grupo · II soldado · III capitão ·
+// IV general (chefe de arco) · V lorde demônio (chefe final brutal, não impossível).
+const PATENTES = [
+  ['I — Sombra Menor', '#7fae5a', 1.15],
+  ['II — Soldado do Véu', '#5a8fae', 1.55],
+  ['III — Capitão', '#c9a227', 1.95],
+  ['IV — General', '#c96a27', 2.45],
+  ['V — Lorde Demônio', '#c92a2a', 3.15]
+];
+// stats: [Armas, Tiro, Força, Resistência, Agilidade, Vontade, Ferimentos, armadura, medo, corrupção, XP]
+const MONSTROS = [
+  { patente:0, modelo:'imp', legado:true, nome:'Imp das Ruínas', desc:'Criatura alada do Eco. Sozinho é pouco; em bando, arranca olhos.', stats:[30,25,25,28,40,30, 6,0,'—',0,25] },
+  { patente:0, modelo:'puglin', legado:true, nome:'Puglin Saqueador', desc:'Catador de ruínas a serviço do Véu, covarde e rápido com o porrete.', stats:[32,20,32,30,38,28, 7,1,'—',0,25] },
+  { patente:0, modelo:'GreenSpikyBlob', nome:'Gosma Espinhosa', desc:'Massa viva de sombra que morde o tornozelo de quem passa.', stats:[28,10,28,35,25,20, 8,0,'—',1,20] },
+  { patente:1, modelo:'Skeleton_Minion', nome:'Esqueleto Soldado', desc:'Ossos animados pelo Eco, fileira após fileira nas ruínas.', stats:[38,30,35,32,32,35, 9,2,'fácil (+10)',1,50] },
+  { patente:1, modelo:'Orc', nome:'Orc do Véu', desc:'Brutamontes recrutado pelo Círculo, pago em saque e medo.', stats:[42,28,45,42,30,32, 11,2,'—',0,50] },
+  { patente:1, modelo:'GhostSkull', nome:'Crânio Errante', desc:'Espírito preso a um crânio, flutua sussurrando o nome dos vivos.', stats:[35,40,20,28,45,42, 8,0,'rotineiro (+0)',2,60] },
+  { patente:2, modelo:'Skeleton_Warrior', nome:'Capitão Esqueleto', desc:'Comanda os soldados de osso; enquanto ele cai, a fileira hesita.', stats:[50,35,45,42,38,45, 14,4,'rotineiro (+0)',2,120] },
+  { patente:2, modelo:'Tribal', nome:'Xamã do Véu', desc:'Capitão ritualista: marca o alvo e o bando inteiro obedece.', stats:[40,45,32,38,42,55, 12,2,'desafiador (−10)',3,130] },
+  { patente:2, modelo:'Yeti', nome:'Bruto das Neves', desc:'Capitão de força bruta das passagens geladas; quebra escudos.', stats:[48,20,58,55,32,38, 18,3,'desafiador (−10)',1,120] },
+  { patente:3, modelo:'Skeleton_Mage', nome:'General Necromante', desc:'Chefe de arco: levanta os mortos da batalha anterior contra você.', stats:[45,55,35,45,42,62, 16,3,'difícil (−20)',5,300] },
+  { patente:3, modelo:'BlueDemon', nome:'General Demônio Azul', desc:'Tenente do Eco em carne e chifre; negocia antes de esmagar.', stats:[58,45,60,58,45,58, 22,5,'difícil (−20)',5,350] },
+  { patente:3, modelo:'Dragon', nome:'Dragão Jovem', desc:'Guardião de um selo do Coração, ganancioso e antigo o bastante.', stats:[55,50,62,60,48,55, 24,6,'difícil (−20)',4,350] },
+  { patente:4, modelo:'Demon', nome:'Lorde Demônio', desc:'O Eco de Thûl em forma física. Presença que testa a Vontade todo turno.', stats:[68,60,72,70,55,75, 34,8,'muito difícil (−30)',10,1000] },
+  { patente:4, modelo:'DragonEvolved', nome:'Dragão Ancião', desc:'Forma final do guardião do Coração: asas que apagam as tochas.', stats:[65,62,75,72,58,70, 36,9,'muito difícil (−30)',8,1000] }
+];
+const HEROIS = [
+  { modelo:'Knight', nome:'Humano Guerreiro', sub:'Humano · Guerreiro', desc:'Espada, escudo e juramento ao Conselho.', altura:1.75, stats:[45,32,42,42,35,38, 13,4,'—',0,0] },
+  { modelo:'Rogue_Hooded', nome:'Elfo Patrulheiro', sub:'Elfo · Patrulheiro', desc:'Capuz, arco e séculos de estrada. (Modelo aproximado: sem elfo vestido gratuito.)', altura:1.8, cor:0xbfe3c0, stats:[40,50,32,35,48,42, 11,2,'—',0,0] },
+  { modelo:'Barbarian', nome:'Anão Guerreiro', sub:'Anão · Guerreiro', desc:'Baixo, largo e impossível de derrubar. (Porte ajustado por escala.)', altura:1.35, largura:1.18, stats:[48,25,50,52,30,45, 16,4,'—',0,0] },
+  { modelo:'Rogue', nome:'Hobbit Ladino', sub:'Hobbit · Ladino', desc:'Pés silenciosos e dedos rápidos; ninguém repara até sumir a chave.', altura:1.1, stats:[38,42,28,35,52,40, 10,1,'—',0,0] },
+  { modelo:'Mage', nome:'Meio-Elfo Mago', sub:'Meio-Elfo · Mago', desc:'Sangue de dois povos e o Eco sussurrando nos sonhos.', altura:1.78, cor:0xc9b8ff, mago:true, stats:[30,35,28,32,40,52, 10,1,'—',0,0] },
+  { modelo:'Mage', nome:'Humano Mago', sub:'Humano · Mago', desc:'Estudioso de Valfenda, cajado gasto de tanto apontar o caminho.', altura:1.72, mago:true, stats:[32,38,30,35,36,50, 11,1,'—',0,0] },
+  { modelo:'Mage', nome:'Curandeiro', sub:'Humano · Curandeiro', desc:'Fecha feridas e segura a alma no corpo mais um turno.', altura:1.7, cor:0xffe9b8, mago:true, stats:[35,30,32,38,38,48, 12,2,'—',0,0] }
+];
+
+const estado = document.getElementById('estado');
+const listaEl = document.getElementById('lista');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.getElementById('cena').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14100a);
+scene.fog = new THREE.Fog(0x14100a, 10, 26);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+const palco = document.getElementById('palco');
+function dimensionar() {
+  const w = palco.clientWidth, h = palco.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.4;
+controls.minDistance = 1.2;
+controls.maxDistance = 14;
+controls.maxPolarAngle = Math.PI * 0.55;
+renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; }, { once:true });
+
+scene.add(new THREE.HemisphereLight(0xffe9c4, 0x2a2013, 1.5));
+const sol = new THREE.DirectionalLight(0xfff1d6, 2.6);
+sol.position.set(3, 6, 4);
+scene.add(sol);
+const aura = new THREE.PointLight(0x9a7fd4, 14, 14);
+aura.position.set(-3, 2.4, -2.5);
+scene.add(aura);
+const chao = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48),
+  new THREE.MeshStandardMaterial({ color:0x2c2415, roughness:1 }));
+chao.rotation.x = -Math.PI/2;
+scene.add(chao);
+const anel = new THREE.Mesh(new THREE.RingGeometry(2.5, 2.62, 64),
+  new THREE.MeshBasicMaterial({ color:0x7fae5a, side:THREE.DoubleSide }));
+anel.rotation.x = -Math.PI/2;
+anel.position.y = 0.01;
+scene.add(anel);
+
+const loader = new GLTFLoader();
+let atual = null, mixer = null, acoes = {}, acaoAtual = null;
+let animEscolhida = 'parado', clipesUAL = null, legadoCarregado = false;
+window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0 };
+
+loader.load(window.ANIMACOES_3D_SRC, gltf => {
+  clipesUAL = {};
+  gltf.animations.forEach(c => { clipesUAL[c.name] = c; });
+}, undefined, err => { window.__bestiario.erro = 'animacoes: ' + String(err); });
+
+function escolherClipe(clipes, padroes) {
+  for (const p of padroes) {
+    const c = clipes.find(c => p.test(c.name));
+    if (c) return c;
+  }
+  return null;
+}
+function prepararAcoes(clipes, mago) {
+  mixer = new THREE.AnimationMixer(atual);
+  acoes = {};
+  const defs = {
+    parado: [/^parado$/i, /^Idle$/i, /Flying_Idle/i, /Idle/i],
+    atacar: mago ? [/Spellcast_Shoot/i, /Spellcasting/i, /^atacar$/i, /Attack/i]
+                 : [/^atacar$/i, /Attack_Chop/i, /Dragon_Attack$/i, /Punch/i, /Headbutt/i, /Bite/i, /Attack/i],
+    apanhar: [/^apanhar$/i, /Hit/i],
+    morrer: [/^morrer$/i, /Death/i]
+  };
+  for (const [id, padroes] of Object.entries(defs)) {
+    const clipe = escolherClipe(clipes, padroes);
+    if (clipe) acoes[id] = mixer.clipAction(clipe);
+  }
+  mixer.addEventListener('finished', e => {
+    if (e.action === acoes.atacar || e.action === acoes.apanhar) tocar('parado', false);
+  });
+  acaoAtual = null;
+  tocar(animEscolhida === 'morrer' ? 'parado' : animEscolhida, false);
+}
+function tocar(id, doUsuario) {
+  if (doUsuario) animEscolhida = id;
+  document.querySelectorAll('#acoes .btn').forEach(b =>
+    b.classList.toggle('ativo', b.dataset.anim === id));
+  if (!mixer || !acoes[id]) return;
+  const nova = acoes[id];
+  nova.reset();
+  nova.setLoop(id === 'parado' ? THREE.LoopRepeat : THREE.LoopOnce, id === 'parado' ? Infinity : 1);
+  nova.clampWhenFinished = id !== 'parado';
+  nova.enabled = true;
+  if (acaoAtual && acaoAtual !== nova) nova.crossFadeFrom(acaoAtual, 0.3, false);
+  nova.play();
+  acaoAtual = nova;
+  window.__bestiario.animacao = id;
+}
+document.querySelectorAll('#acoes .btn').forEach(b => { b.onclick = () => tocar(b.dataset.anim, true); });
+
+function ficha(item, sub) {
+  const s = item.stats;
+  document.getElementById('fichaNome').textContent = item.nome;
+  document.getElementById('fichaSub').textContent = sub;
+  document.getElementById('fichaDesc').textContent = item.desc;
+  document.getElementById('fichaStats').innerHTML =
+    `Armas <b>${s[0]}%</b> · Tiro <b>${s[1]}%</b> · Força <b>${s[2]}%</b> · Resistência <b>${s[3]}%</b><br>` +
+    `Agilidade <b>${s[4]}%</b> · Vontade <b>${s[5]}%</b> · Ferimentos <b>${s[6]}</b> · Armadura <b>${s[7]}</b>` +
+    (s[10] ? `<br>Medo <b>${s[8]}</b> · Corrupção <b>+${s[9]}</b> · XP <b>${s[10]}</b>` : '');
+}
+
+function carregarLegado() {
+  return new Promise((resolve, reject) => {
+    if (legadoCarregado) return resolve();
+    const sc = document.createElement('script');
+    sc.src = './modelos3d.js';
+    sc.onload = () => { legadoCarregado = true; resolve(); };
+    sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+}
+
+async function mostrar(item, botao) {
+  document.querySelectorAll('.item').forEach(b => b.classList.toggle('ativo', b === botao));
+  estado.textContent = 'Carregando ' + item.nome + '…';
+  estado.style.display = 'flex';
+  const ehMonstro = item.patente !== undefined;
+  const alturaAlvo = ehMonstro ? PATENTES[item.patente][2] : item.altura;
+  const corAura = ehMonstro ? PATENTES[item.patente][1] : '#c9a227';
+  anel.material.color.set(corAura);
+  aura.color.set(corAura);
+  ficha(item, ehMonstro ? 'Patente ' + PATENTES[item.patente][0] : item.sub);
+  try {
+    let src;
+    if (item.legado) {
+      await carregarLegado();
+      src = window.MODELOS_3D.find(m => m.id === item.modelo).src;
+    } else {
+      src = window.BESTIARIO_MODELOS[item.modelo].src;
+    }
+    loader.load(src, gltf => {
+      if (atual) scene.remove(atual);
+      atual = gltf.scene;
+      if (item.cor) atual.traverse(o => {
+        if (o.isMesh && o.material && o.material.color) {
+          o.material = o.material.clone();
+          o.material.color.multiply(new THREE.Color(item.cor));
+        }
+      });
+      const caixa = new THREE.Box3().setFromObject(atual);
+      const tam = caixa.getSize(new THREE.Vector3());
+      const centro = caixa.getCenter(new THREE.Vector3());
+      const escala = alturaAlvo / Math.max(tam.y, 0.001);
+      atual.scale.set(escala * (item.largura || 1), escala, escala * (item.largura || 1));
+      atual.position.set(-centro.x * escala * (item.largura || 1), -caixa.min.y * escala, -centro.z * escala * (item.largura || 1));
+      scene.add(atual);
+      const clipes = item.legado
+        ? Object.values(clipesUAL || {})
+        : gltf.animations;
+      if (clipes.length) prepararAcoes(clipes, item.mago);
+      const dist = alturaAlvo * (camera.aspect < 1 ? 3.6 : 2.05);
+      controls.target.set(0, alturaAlvo * 0.45, 0);
+      camera.position.set(dist * 0.5, alturaAlvo * 0.62, dist * 0.86);
+      controls.autoRotate = true;
+      estado.style.display = 'none';
+      window.__bestiario.pronto = true;
+      window.__bestiario.atual = item.nome;
+      window.__bestiario.altura = alturaAlvo;
+      window.__bestiario.erro = null;
+    }, undefined, err => {
+      estado.textContent = 'Não consegui carregar o modelo 3D neste aparelho.';
+      window.__bestiario.pronto = false;
+      window.__bestiario.erro = String(err);
+    });
+  } catch (err) {
+    estado.textContent = 'Não consegui carregar o modelo 3D neste aparelho.';
+    window.__bestiario.erro = String(err);
+  }
+}
+
+function montarLista(monstros) {
+  listaEl.innerHTML = '';
+  let primeiro = null;
+  const addItem = item => {
+    const b = document.createElement('button');
+    b.className = 'btn item';
+    b.dataset.nome = item.nome;
+    b.innerHTML = item.nome + '<small>' +
+      (item.patente !== undefined ? 'Ferimentos ' + item.stats[6] + ' · XP ' + item.stats[10] : item.sub) + '</small>';
+    b.onclick = () => mostrar(item, b);
+    listaEl.appendChild(b);
+    if (!primeiro) primeiro = [item, b];
+  };
+  if (monstros) {
+    PATENTES.forEach(([rotulo], p) => {
+      const h = document.createElement('h2');
+      h.className = 'secao';
+      h.textContent = 'Patente ' + rotulo;
+      listaEl.appendChild(h);
+      MONSTROS.filter(m => m.patente === p).forEach(addItem);
+    });
+  } else {
+    const h = document.createElement('h2');
+    h.className = 'secao';
+    h.textContent = 'Heróis';
+    listaEl.appendChild(h);
+    HEROIS.forEach(addItem);
+  }
+  if (primeiro) mostrar(primeiro[0], primeiro[1]);
+}
+const abaM = document.getElementById('abaMonstros');
+const abaH = document.getElementById('abaHerois');
+abaM.onclick = () => { abaM.classList.add('ativo'); abaH.classList.remove('ativo'); montarLista(true); };
+abaH.onclick = () => { abaH.classList.add('ativo'); abaM.classList.remove('ativo'); montarLista(false); };
+
+dimensionar();
+montarLista(true);
+addEventListener('resize', dimensionar);
+const relogio = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = relogio.getDelta();
+  if (mixer) mixer.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

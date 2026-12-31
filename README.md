@@ -159,3 +159,32 @@ CSS de `index.html` (dado d20 `#dado`, `.compraBtn`, `.acaoT`/`.bonusT`,
 Mantidos de propósito, marcados como futuro no código: combate brutal d100
 e cenas da Sessão 1 completa (Etapa 2+), talentos/avanços (Etapa 3) e as
 9 narrações (todas referenciadas em `data.js`/`game.js`).
+
+## Bestiário por patente
+
+Botão **📖 Bestiário** na tela inicial abre `bestiario.html`: monstros nas
+patentes I Sombra Menor → V Lorde Demônio (escala visual e ficha d100
+crescentes) e heróis por raça/carreira, com modelo 3D giratório e animações
+parado/atacar/apanhar/morrer. Modelos novos em `bestiario-modelos.js`
+(~6,3 MB em base64; cada GLB otimizado entre ~105 e ~419 KB, só com os
+clipes usados). Imp/Puglin são reaproveitados de `modelos3d.js`, carregado
+sob demanda ao selecionar um deles — sem duplicar.
+
+Fontes gratuitas e licenças conferidas nas páginas oficiais em 2026-12-31:
+
+- **Ultimate Monsters** (Quaternius, **CC0**): Gosma Espinhosa, Orc, Crânio
+  Errante, Xamã (Tribal), Yeti, Demônio Azul, Demônio, Dragão e Dragão
+  Ancião (Evolved). O download oficial no Google Drive estava com cota
+  excedida; os GLBs vieram dos uploads do próprio autor no Poly Pizza,
+  com CC0 1.0 indicado em cada página de modelo.
+- **KayKit Adventurers + Skeletons** (Kay Lousberg, **CC0**, LICENSE.txt dos
+  pacotes, via repositório oficial KayKit-Game-Assets no GitHub): Cavaleiro,
+  Bárbaro, Mago, Ladino, Ladino de Capuz e Esqueletos (soldado/capitão/mago).
+- **Bestiary: Dungeon Monsters Kit** (Quaternius, **QAL**): Imp e Puglin,
+  já existentes no Teste 3D.
+- Não achado grátis e vestido: elfo, anão e hobbit de verdade. O pacote
+  **Characters: Fantasy Races** (Quaternius, QAL, parte Standard gratuita)
+  só traz corpos-base de roupa íntima (elfo/orc), então não foi usado;
+  elfo patrulheiro, anão e hobbit são aproximações por modelo/escala,
+  marcadas na ficha. O **RPG Character Pack** (Quaternius, CC0) também
+  estava com cota excedida no Drive.
