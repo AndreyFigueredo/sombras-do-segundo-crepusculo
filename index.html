@@ -28,9 +28,9 @@
   .fichaGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2vmin; }
   .caracLinha { display:flex; justify-content:space-between; padding:.55vmin 0; border-bottom:1px dotted #3d3520; font-size:2.3vmin; }
   .caracLinha b { color:#ffe9a8; font-weight:normal; }
-  .caracLinha button, .compraBtn { background:#5a4714; border:1px solid #c9a227; color:#ffe9a8; border-radius:6px;
+  .caracLinha button { background:#5a4714; border:1px solid #c9a227; color:#ffe9a8; border-radius:6px;
     padding:.4vmin 1.6vmin; font-size:2vmin; margin-left:1vmin; }
-  .compraBtn:disabled, .caracLinha button:disabled { opacity:.4; }
+  .caracLinha button:disabled { opacity:.4; }
   .pista { border-left:3px solid #c9a227; padding:.6vmin 0 .6vmin 1.6vmin; margin-bottom:1.4vmin; }
   .pista b { color:#ffe9a8; font-weight:normal; font-size:2.4vmin; }
   .pista p { font-size:2.1vmin; color:#cbbd93; }
@@ -50,7 +50,7 @@
     clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
   .dado10.unidade .face { background:radial-gradient(circle at 38% 30%, #24405e, #101c2a 72%); }
   .dado10.rolando { animation:rolar .55s ease-out; }
-  .aTipo.meiaT { color:#8fd48a; } .aTipo.completaT { color:#ffb13a; } .aTipo.reacaoT { color:#9a7fd4; }
+  .aTipo.meiaT { color:#8fd48a; } .aTipo.completaT { color:#ffb13a; }
   #reacaoCaixa { position:absolute; left:50%; bottom:calc(max(17vmin,84px) + 9vmin); transform:translateX(-50%); z-index:12;
     background:rgba(10,8,18,.96); border:1px solid #9a7fd4; border-radius:12px; padding:1.8vmin 2.4vmin; text-align:center;
     box-shadow:0 10px 30px rgba(0,0,0,.85); display:none; max-width:92vw; }
@@ -212,18 +212,10 @@
   .efeitosLista { margin-top:1.2vmin; font-size:2.2vmin; color:#b7d48a; line-height:1.6; }
   .efeitosLista .ruim { color:#ffab8a; }
 
-  /* dado d20 */
+  /* overlay dos dados percentuais */
   #dadoCaixa { position:fixed; inset:0; z-index:50; display:none; align-items:center;
     justify-content:center; background:rgba(3,4,8,.55); pointer-events:none; }
   #dadoCaixa.mostrar { display:flex; }
-  #dado { width:22vmin; height:22vmin; min-width:110px; min-height:110px; position:relative;
-    filter:drop-shadow(0 10px 24px rgba(0,0,0,.8)); }
-  #dado .face { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:8vmin; color:#ffe9a8; font-weight:bold;
-    background:radial-gradient(circle at 38% 30%, #4a3d68, #1d1730 70%);
-    clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-    border:none; }
-  #dado.rolando { animation:rolar .55s ease-out; }
   @keyframes rolar {
     0% { transform:rotate(0deg) scale(.6) translateY(-6vmin); }
     55% { transform:rotate(300deg) scale(1.12) translateY(1vmin); }
@@ -348,9 +340,7 @@
   .acao .aNome { font-size:2.6vmin; display:block; }
   .acao .aDesc { font-size:1.95vmin; color:#b7a67e; display:block; line-height:1.3; margin-top:.3vmin; }
   .acao .aTipo { font-size:1.8vmin; letter-spacing:.12em; text-transform:uppercase; }
-  .acao .aTipo.acaoT { color:#8fd48a; } .acao .aTipo.bonusT { color:#7fd4c1; }
   .acao:disabled { opacity:.42; cursor:default; }
-  .acao.armada { border-color:#e6c65a; box-shadow:0 0 0 1px #e6c65a inset, 0 0 14px rgba(230,198,90,.5); }
   #dicaCombate { font-size:2.15vmin; color:#d8c58e; font-style:italic; margin-top:.8vmin;
     text-shadow:0 1px 5px #000; min-height:3vmin; }
   #ladoDireito { flex:0 0 auto; text-align:center; }

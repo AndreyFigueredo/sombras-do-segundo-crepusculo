@@ -316,6 +316,7 @@ window.DADOS = {
       escolhas: []
     },
 
+    /* ETAPA 2+ (futuro): cenas da Sessão 1 completa, ainda inacessíveis na Etapa 1. */
     biblioteca: {
       cenario: "biblioteca", titulo: "A biblioteca de Elrond", audio: "biblioteca",
       texto: [

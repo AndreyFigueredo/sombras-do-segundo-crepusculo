@@ -1034,6 +1034,7 @@ function mostrarFimEtapa(revisao) {
 }
 
 /* ---------- fim de sessão (etapas futuras) ---------- */
+/* ETAPA 4 (futuro): conclusão da Sessão 1 completa — ainda inacessível na Etapa 1. */
 function concluirSessao(cenaFinalId) {
   if (!S.sessaoConcluida) {
     let linhas = [];
@@ -1084,7 +1085,7 @@ function mostrarFimDeSessao(revisao) {
 }
 
 /* ==========================================================================
-   COMBATE BRUTAL d100 — layout da imagem (iniciativa em retratos, grupo à
+   ETAPA 2 (futuro, ainda inacessível na Etapa 1) — COMBATE BRUTAL d100 — layout da imagem (iniciativa em retratos, grupo à
    esquerda, inimigo grande no centro, minimapa, hotbar, Encerrar turno)
    Economia: 2 meias ações ou 1 ação completa por turno + 1 reação por rodada.
    ========================================================================== */

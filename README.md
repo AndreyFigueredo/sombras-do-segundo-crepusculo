@@ -150,3 +150,12 @@ cor do Imp). É só um teste visual, separado do fluxo da Etapa 1.
 3. Converta para base64 e adicione uma entrada em `window.MODELOS_3D`
    no `modelos3d.js` (`id`, `nome`, `descricao`, `bytes`, `src` data URI).
    O botão do monstro aparece sozinho na página de teste.
+
+## Limpeza (regra do Andrey: descartar o que não for mais usado)
+
+Auditoria em 2026-12-31: removidos os resquícios da v1 d20 que restavam no
+CSS de `index.html` (dado d20 `#dado`, `.compraBtn`, `.acaoT`/`.bonusT`,
+`.acao.armada`, `.aTipo.reacaoT`). A pasta não tinha zips nem temporários.
+Mantidos de propósito, marcados como futuro no código: combate brutal d100
+e cenas da Sessão 1 completa (Etapa 2+), talentos/avanços (Etapa 3) e as
+9 narrações (todas referenciadas em `data.js`/`game.js`).
