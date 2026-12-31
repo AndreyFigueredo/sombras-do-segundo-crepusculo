@@ -128,8 +128,13 @@ cor do Imp). É só um teste visual, separado do fluxo da Etapa 1.
   obrigatório, mas **não pode revender nem redistribuir os modelos soltos**
   como assets. Por isso eles vivem só dentro do jogo (`modelos3d.js`), com
   crédito na página de teste.
-- Os modelos vêm com rig humanoide, **sem animações embutidas**; o balanço
-  na página de teste é só um movimento de câmera/modelo para o teste.
+- Os modelos vêm com rig humanoide, **sem animações embutidas**. As animações
+  da página de teste (parado, andar, correr, atacar, apanhar, morrer) vêm da
+  [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html),
+  por Quaternius, parte gratuita **Standard**, licença **CC0 1.0** (License.txt
+  do pacote). Os nomes dos ossos são os mesmos nos dois pacotes, então os
+  clipes casam direto no rig. Só os 6 clipes usados foram extraídos e
+  enxugados (sem dedos/escala) para `animacoes3d.js` (~186 KB, base64).
 - GLBs otimizados para celular (texturas WebP 512): Imp ~0,8 MB,
   Puglin ~0,37 MB, Imp Sombrio ~0,8 MB, embutidos em base64 em
   `modelos3d.js` (~2,5 MB) para o push ser só texto.

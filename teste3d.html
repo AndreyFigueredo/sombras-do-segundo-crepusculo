@@ -34,6 +34,14 @@
     justify-content:center; font-size:17px; color:#e6c65a; text-shadow:0 2px 8px #000;
     pointer-events:none; text-align:center; padding:20px; }
   .dica { font-size:12px; color:#8f8160; }
+  @media (max-height:500px) {
+    .rodape { gap:5px; padding:6px 10px; }
+    #nomeMonstro { font-size:17px; }
+    #descMonstro, .dica { display:none; }
+    .btn { padding:6px 11px; font-size:13.5px; }
+    .creditos { font-size:10px; }
+    h1 small { display:none; }
+  }
 </style>
 <script type="importmap">
 { "imports": { "three": "./three.module.min.js" } }
@@ -51,14 +59,16 @@
 <footer class="rodape">
   <div id="nomeMonstro">…</div>
   <div id="descMonstro"></div>
+  <nav class="botoes" id="botoesAnim"></nav>
   <nav class="botoes" id="botoes"></nav>
-  <div class="dica">Modelos sem animação embutida (rig pronto) — o balanço é só para o teste.</div>
+  <div class="dica">Toque numa ação: parado, andar, correr, atacar, apanhar ou morrer.</div>
   <div class="creditos">Modelos: <a href="https://quaternius.com/packs/bestiarydungeonmonsterskit.html" target="_blank" rel="noopener">Quaternius — Bestiary: Dungeon Monsters Kit</a>,
     licença <a href="https://quaternius.com/license.html" target="_blank" rel="noopener">QAL v1.0</a> (uso gratuito no jogo; não redistribuir os modelos soltos).
-    Visualizador: three.js (MIT).</div>
+    Animações: <a href="https://quaternius.com/packs/universalanimationlibrary.html" target="_blank" rel="noopener">Quaternius — Universal Animation Library</a>, licença CC0. Visualizador: three.js (MIT).</div>
 </footer>
 
 <script src="./modelos3d.js"></script>
+<script src="./animacoes3d.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from './GLTFLoader.js';
@@ -117,8 +127,63 @@ scene.add(anel);
 
 const loader = new GLTFLoader();
 let atual = null;
-let baseY = 0;
-window.__teste3d = { pronto:false, monstro:null, erro:null };
+let mixer = null;
+let acoes = {};
+let acaoAtual = null;
+let animEscolhida = 'parado';
+let clipes = null;
+const CONTINUAS = ['parado','andar','correr'];
+window.__teste3d = { pronto:false, monstro:null, animacao:null, erro:null };
+
+const ANIMS = [
+  ['parado','🧍 Parado'], ['andar','🚶 Andar'], ['correr','🏃 Correr'],
+  ['atacar','⚔️ Atacar'], ['apanhar','💥 Apanhar'], ['morrer','💀 Morrer']
+];
+const botoesAnimEl = document.getElementById('botoesAnim');
+ANIMS.forEach(([id, rotulo]) => {
+  const b = document.createElement('button');
+  b.className = 'btn' + (id === animEscolhida ? ' ativo' : '');
+  b.textContent = rotulo;
+  b.dataset.anim = id;
+  b.onclick = () => tocar(id, true);
+  botoesAnimEl.appendChild(b);
+});
+function marcarAnim(id) {
+  [...botoesAnimEl.children].forEach(b => b.classList.toggle('ativo', b.dataset.anim === id));
+}
+function tocar(id, doUsuario) {
+  if (doUsuario) animEscolhida = id;
+  marcarAnim(id);
+  if (!mixer || !acoes[id]) return;
+  const nova = acoes[id];
+  const continua = CONTINUAS.includes(id);
+  nova.reset();
+  nova.setLoop(continua ? THREE.LoopRepeat : THREE.LoopOnce, continua ? Infinity : 1);
+  nova.clampWhenFinished = !continua;
+  nova.enabled = true;
+  if (acaoAtual && acaoAtual !== nova) nova.crossFadeFrom(acaoAtual, 0.3, false);
+  nova.play();
+  acaoAtual = nova;
+  window.__teste3d.animacao = id;
+}
+loader.load(window.ANIMACOES_3D_SRC, gltf => {
+  clipes = {};
+  gltf.animations.forEach(c => { clipes[c.name] = c; });
+  if (atual) prepararMixer();
+}, undefined, err => { window.__teste3d.erro = 'animacoes: ' + String(err); });
+function prepararMixer() {
+  if (!atual || !clipes) return;
+  mixer = new THREE.AnimationMixer(atual);
+  acoes = {};
+  Object.keys(clipes).forEach(nome => { acoes[nome] = mixer.clipAction(clipes[nome]); });
+  mixer.addEventListener('finished', e => {
+    const nome = e.action.getClip().name;
+    if (nome === 'atacar' || nome === 'apanhar') tocar('parado', false);
+    // morrer fica caído até trocar de ação/monstro
+  });
+  acaoAtual = null;
+  tocar(animEscolhida, false);
+}
 
 function mostrar(modelo, botao) {
   estado.textContent = 'Carregando ' + modelo.nome + '…';
@@ -132,19 +197,20 @@ function mostrar(modelo, botao) {
     const caixa = new THREE.Box3().setFromObject(atual);
     const tamanho = caixa.getSize(new THREE.Vector3());
     const centro = caixa.getCenter(new THREE.Vector3());
-    const escala = 1.95 / Math.max(tamanho.y, 0.001);
+    const fator = modelo.id === 'puglin' ? 1.0 : (innerWidth > innerHeight ? 1.45 : 1.08);
+    const escala = fator * 1.95 / Math.max(tamanho.y, 0.001);
     atual.scale.setScalar(escala);
     atual.position.set(-centro.x*escala, -caixa.min.y*escala, -centro.z*escala);
-    baseY = atual.position.y;
     scene.add(atual);
-    controls.target.set(0, 1.05, 0);
-    camera.position.set(3.0, 1.9, 5.0);
+    prepararMixer();
+    controls.target.set(0, 0.95, 0);
+    camera.position.set(2.5, 1.65, 4.2);
     controls.autoRotate = true;
     estado.style.display = 'none';
-    window.__teste3d = { pronto:true, monstro:modelo.id, erro:null };
+    window.__teste3d.pronto = true; window.__teste3d.monstro = modelo.id; window.__teste3d.erro = null;
   }, undefined, err => {
     estado.textContent = 'Não consegui carregar o modelo 3D neste aparelho.';
-    window.__teste3d = { pronto:false, monstro:modelo.id, erro:String(err) };
+    window.__teste3d.pronto = false; window.__teste3d.monstro = modelo.id; window.__teste3d.erro = String(err);
   });
 }
 
@@ -165,11 +231,8 @@ addEventListener('resize', () => {
 
 const relogio = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  const t = relogio.getElapsedTime();
-  if (atual) {
-    atual.position.y = baseY + Math.sin(t*1.8) * 0.035;
-    atual.rotation.y = Math.sin(t*0.55) * 0.07;
-  }
+  const dt = relogio.getDelta();
+  if (mixer) mixer.update(dt);
   controls.update();
   renderer.render(scene, camera);
 });
