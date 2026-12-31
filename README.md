@@ -101,55 +101,18 @@ game.js                     lógica d100: testes, graus, Destino, combate, salva
 assets.js                   capa do jogo embutida em base64
 audio.js                    narrações embutidas em base64 (carrega em 2º plano)
 README.md                   este arquivo
-teste3d.html                página de teste 3D (visualizador de monstros)
-modelos3d.js                monstros 3D em base64 (Quaternius, QAL)
+bestiario.html              bestiário 3D (monstros por patente, heróis)
+modelos3d.js                Imp/Puglin/Imp Sombrio em base64 (Quaternius, QAL)
+heroi-*.js                  heróis 3D compostos, carga sob demanda
+animacoes3d.js              clipes da Universal Animation Library (CC0)
 three.module.min.js         three.js embutido (MIT) + GLTFLoader.js,
                             OrbitControls.js, BufferGeometryUtils.js
 ```
 
-Sem fontes de internet e sem CDN (o three.js do teste 3D vai embutido no
+Sem fontes de internet e sem CDN (o three.js do bestiário vai embutido no
 repositório): depois de carregado, o jogo funciona offline. Feito para caber na tela do celular na horizontal
 (~800×360) e em telas maiores; em pé, mostra um aviso para virar o celular,
 sem travar o jogo.
-
-## Teste 3D (monstros)
-
-Botão **🧌 Teste 3D** na tela inicial abre `teste3d.html`: visualizador
-giratório (arrastar com o dedo/mouse, pinça ou roda para aproximar) com
-3 monstros — Imp das Ruínas, Puglin Saqueador e Imp Sombrio (variação de
-cor do Imp). É só um teste visual, separado do fluxo da Etapa 1.
-
-- **Fonte:** [Bestiary — Dungeon Monsters Kit](https://quaternius.com/packs/bestiarydungeonmonsterskit.html),
-  por Quaternius, parte gratuita **Standard** (o kit completo tem 7 monstros;
-  a parte gratuita traz Imp e Puglin, cada um com 3 cores). Download oficial
-  gratuito pelo itch.io do autor. Nada foi pago.
-- **Licença:** [QAL v1.0](https://quaternius.com/license.html) — **não é CC0**.
-  Uso gratuito em projeto pessoal, educacional e comercial, sem crédito
-  obrigatório, mas **não pode revender nem redistribuir os modelos soltos**
-  como assets. Por isso eles vivem só dentro do jogo (`modelos3d.js`), com
-  crédito na página de teste.
-- Os modelos vêm com rig humanoide, **sem animações embutidas**. As animações
-  da página de teste (parado, andar, correr, atacar, apanhar, morrer) vêm da
-  [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html),
-  por Quaternius, parte gratuita **Standard**, licença **CC0 1.0** (License.txt
-  do pacote). Os nomes dos ossos são os mesmos nos dois pacotes, então os
-  clipes casam direto no rig. Só os 6 clipes usados foram extraídos e
-  enxugados (sem dedos/escala) para `animacoes3d.js` (~186 KB, base64).
-- GLBs otimizados para celular (texturas WebP 512): Imp ~0,8 MB,
-  Puglin ~0,37 MB, Imp Sombrio ~0,8 MB, embutidos em base64 em
-  `modelos3d.js` (~2,5 MB) para o push ser só texto.
-- Visualizador com **three.js 0.170.0 embutido no repositório**
-  (`three.module.min.js`, `GLTFLoader.js`, `OrbitControls.js`,
-  `BufferGeometryUtils.js`, licença MIT) — sem CDN, funciona offline.
-
-### Trocar/adicionar monstros
-
-1. Baixe o modelo da fonte oficial e confira a licença na página do pacote.
-2. Otimize o GLB (ex.: `npx @gltf-transform/cli optimize entrada.glb saida.glb
-   --compress false --texture-compress webp --texture-size 512`).
-3. Converta para base64 e adicione uma entrada em `window.MODELOS_3D`
-   no `modelos3d.js` (`id`, `nome`, `descricao`, `bytes`, `src` data URI).
-   O botão do monstro aparece sozinho na página de teste.
 
 ## Limpeza (regra do Andrey: descartar o que não for mais usado)
 
@@ -160,31 +123,39 @@ Mantidos de propósito, marcados como futuro no código: combate brutal d100
 e cenas da Sessão 1 completa (Etapa 2+), talentos/avanços (Etapa 3) e as
 9 narrações (todas referenciadas em `data.js`/`game.js`).
 
-## Bestiário por patente
+## Bestiário por patente (padrão visual único)
 
-Botão **📖 Bestiário** na tela inicial abre `bestiario.html`: monstros nas
-patentes I Sombra Menor → V Lorde Demônio (escala visual e ficha d100
-crescentes) e heróis por raça/carreira, com modelo 3D giratório e animações
-parado/atacar/apanhar/morrer. Modelos novos em `bestiario-modelos.js`
-(~6,3 MB em base64; cada GLB otimizado entre ~105 e ~419 KB, só com os
-clipes usados). Imp/Puglin são reaproveitados de `modelos3d.js`, carregado
-sob demanda ao selecionar um deles — sem duplicar.
+Botão **📖 Bestiário** na tela inicial abre `bestiario.html`: lista numerada de
+monstros nas patentes I Sombra Menor → V Lorde Demônio e heróis por
+raça/carreira, com modelo 3D giratório, animações parado/atacar/apanhar/morrer
+e ficha d100. **Um único padrão visual**, aprovado pelo Andrey: os bonecos
+Imp e Puglin do Bestiary (bem definidos e acabados). Modelos de outro padrão
+(Ultimate Monsters e KayKit, usados numa primeira versão) foram descartados,
+assim como a antiga página de Teste 3D.
 
-Fontes gratuitas e licenças conferidas nas páginas oficiais em 2026-12-31:
+- **Monstros:** só Imp e Puglin (e a variação Imp Sombrio), diferenciados por
+  patente com escala crescente (1,15 → 3,15), cor, correntes/coleira de
+  espinhos do próprio modelo e acessórios por código que seguem os ossos
+  (chifres, ombreiras, capa, olhos brilhantes). Fonte: **Bestiary — Dungeon
+  Monsters Kit** (Quaternius, parte gratuita Standard, licença **QAL v1.0**:
+  uso gratuito no jogo, sem redistribuir os modelos soltos), em
+  `modelos3d.js`, carregado sob demanda.
+- **Heróis:** compostos no mesmo padrão e rig — corpo de **Universal Base
+  Characters** (humano, CC0) ou **Characters: Fantasy Races** (elfo, QAL),
+  vestido com **Modular Character Outfits: Fantasy** (trajes de patrulheiro e
+  camponês, CC0) e arma do Bestiary (clava do Imp, porrete do Puglin como
+  cajado). Arquivos `heroi-*.js` em base64, um por modelo, carregados só ao
+  selecionar. Anão e hobbit são porte por escala (o kit gratuito não traz
+  anão/hobbit); o Anão Guerreiro reaproveita o modelo do Humano Guerreiro.
+- **Animações:** Universal Animation Library (Quaternius, CC0) em
+  `animacoes3d.js`; todos os modelos compartilham o mesmo rig humanoide.
+- Visualizador com **three.js 0.170.0 embutido** (MIT), sem CDN.
 
-- **Ultimate Monsters** (Quaternius, **CC0**): Gosma Espinhosa, Orc, Crânio
-  Errante, Xamã (Tribal), Yeti, Demônio Azul, Demônio, Dragão e Dragão
-  Ancião (Evolved). O download oficial no Google Drive estava com cota
-  excedida; os GLBs vieram dos uploads do próprio autor no Poly Pizza,
-  com CC0 1.0 indicado em cada página de modelo.
-- **KayKit Adventurers + Skeletons** (Kay Lousberg, **CC0**, LICENSE.txt dos
-  pacotes, via repositório oficial KayKit-Game-Assets no GitHub): Cavaleiro,
-  Bárbaro, Mago, Ladino, Ladino de Capuz e Esqueletos (soldado/capitão/mago).
-- **Bestiary: Dungeon Monsters Kit** (Quaternius, **QAL**): Imp e Puglin,
-  já existentes no Teste 3D.
-- Não achado grátis e vestido: elfo, anão e hobbit de verdade. O pacote
-  **Characters: Fantasy Races** (Quaternius, QAL, parte Standard gratuita)
-  só traz corpos-base de roupa íntima (elfo/orc), então não foi usado;
-  elfo patrulheiro, anão e hobbit são aproximações por modelo/escala,
-  marcadas na ficha. O **RPG Character Pack** (Quaternius, CC0) também
-  estava com cota excedida no Drive.
+### Trocar/adicionar modelos
+
+1. Baixe da fonte oficial gratuita e confira a licença na página do pacote.
+2. Otimize o GLB (texturas WebP, geometria enxugada) e converta para base64
+   num arquivo `heroi-<id>.js` definindo `window.HEROI_MODELOS['<id>']`, ou
+   adicione em `window.MODELOS_3D` no `modelos3d.js` para monstros.
+3. Adicione a entrada numerada em `MONSTROS`/`HEROIS` no `bestiario.html`
+   (patente/raça, cor, acessórios, ficha). Descarte o que sair de uso.

@@ -67,10 +67,12 @@
       <button class="btn" id="abaHerois">⚔️ Heróis</button>
     </nav>
     <div id="lista"></div>
-    <p class="creditos">Modelos gratuitos: <a href="https://quaternius.com/packs/ultimatemonsters.html" target="_blank" rel="noopener">Quaternius — Ultimate Monsters</a> (CC0, via Poly Pizza);
-      <a href="https://quaternius.com/packs/bestiarydungeonmonsterskit.html" target="_blank" rel="noopener">Quaternius — Bestiary</a> (Imp/Puglin, QAL);
-      <a href="https://kaylousberg.itch.io/kaykit-adventurers" target="_blank" rel="noopener">KayKit Adventurers e Skeletons</a> de Kay Lousberg (CC0).
-      Animações do Imp/Puglin: Quaternius Universal Animation Library (CC0). Visualizador: three.js (MIT).</p>
+    <p class="creditos">Padrão visual único (Imp/Puglin): modelos gratuitos do Quaternius —
+      <a href="https://quaternius.com/packs/bestiarydungeonmonsterskit.html" target="_blank" rel="noopener">Bestiary: Dungeon Monsters</a> (monstros e armas, QAL);
+      <a href="https://quaternius.itch.io/characters-fantasy-races" target="_blank" rel="noopener">Characters: Fantasy Races</a> (elfos, QAL);
+      <a href="https://quaternius.itch.io/universal-base-characters" target="_blank" rel="noopener">Universal Base Characters</a> (humanos, CC0);
+      <a href="https://quaternius.itch.io/modular-character-outfits-fantasy" target="_blank" rel="noopener">Modular Character Outfits: Fantasy</a> (trajes, CC0).
+      Animações: Universal Animation Library (CC0). Visualizador: three.js (MIT).</p>
   </aside>
   <main id="palco">
     <div id="cena"></div>
@@ -90,9 +92,6 @@
   </main>
 </div>
 
-<script src="./bestiario-modelos-1.js"></script>
-<script src="./bestiario-modelos-2.js"></script>
-<script src="./bestiario-modelos-3.js"></script>
 <script src="./animacoes3d.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -110,29 +109,25 @@ const PATENTES = [
 ];
 // stats: [Armas, Tiro, Força, Resistência, Agilidade, Vontade, Ferimentos, armadura, medo, corrupção, XP]
 const MONSTROS = [
-  { patente:0, modelo:'imp', legado:true, nome:'Imp das Ruínas', desc:'Criatura alada do Eco. Sozinho é pouco; em bando, arranca olhos.', stats:[30,25,25,28,40,30, 6,0,'—',0,25] },
+  { patente:0, modelo:'imp', legado:true, nome:'Imp das Ruínas', desc:'Criatura do Eco, clava na mão. Sozinho é pouco; em bando, arranca olhos.', ocultar:/Chains|SpikedCollar/, stats:[30,25,25,28,40,30, 6,0,'—',0,25] },
   { patente:0, modelo:'puglin', legado:true, nome:'Puglin Saqueador', desc:'Catador de ruínas a serviço do Véu, covarde e rápido com o porrete.', stats:[32,20,32,30,38,28, 7,1,'—',0,25] },
-  { patente:0, modelo:'GreenSpikyBlob', nome:'Gosma Espinhosa', desc:'Massa viva de sombra que morde o tornozelo de quem passa.', stats:[28,10,28,35,25,20, 8,0,'—',1,20] },
-  { patente:1, modelo:'Skeleton_Minion', nome:'Esqueleto Soldado', desc:'Ossos animados pelo Eco, fileira após fileira nas ruínas.', stats:[38,30,35,32,32,35, 9,2,'fácil (+10)',1,50] },
-  { patente:1, modelo:'Orc', nome:'Orc do Véu', desc:'Brutamontes recrutado pelo Círculo, pago em saque e medo.', stats:[42,28,45,42,30,32, 11,2,'—',0,50] },
-  { patente:1, modelo:'GhostSkull', nome:'Crânio Errante', desc:'Espírito preso a um crânio, flutua sussurrando o nome dos vivos.', stats:[35,40,20,28,45,42, 8,0,'rotineiro (+0)',2,60] },
-  { patente:2, modelo:'Skeleton_Warrior', nome:'Capitão Esqueleto', desc:'Comanda os soldados de osso; enquanto ele cai, a fileira hesita.', stats:[50,35,45,42,38,45, 14,4,'rotineiro (+0)',2,120] },
-  { patente:2, modelo:'Tribal', nome:'Xamã do Véu', desc:'Capitão ritualista: marca o alvo e o bando inteiro obedece.', stats:[40,45,32,38,42,55, 12,2,'desafiador (−10)',3,130] },
-  { patente:2, modelo:'Yeti', nome:'Bruto das Neves', desc:'Capitão de força bruta das passagens geladas; quebra escudos.', stats:[48,20,58,55,32,38, 18,3,'desafiador (−10)',1,120] },
-  { patente:3, modelo:'Skeleton_Mage', nome:'General Necromante', desc:'Chefe de arco: levanta os mortos da batalha anterior contra você.', stats:[45,55,35,45,42,62, 16,3,'difícil (−20)',5,300] },
-  { patente:3, modelo:'BlueDemon', nome:'General Demônio Azul', desc:'Tenente do Eco em carne e chifre; negocia antes de esmagar.', stats:[58,45,60,58,45,58, 22,5,'difícil (−20)',5,350] },
-  { patente:3, modelo:'Dragon', nome:'Dragão Jovem', desc:'Guardião de um selo do Coração, ganancioso e antigo o bastante.', stats:[55,50,62,60,48,55, 24,6,'difícil (−20)',4,350] },
-  { patente:4, modelo:'Demon', nome:'Lorde Demônio', desc:'O Eco de Thûl em forma física. Presença que testa a Vontade todo turno.', stats:[68,60,72,70,55,75, 34,8,'muito difícil (−30)',10,1000] },
-  { patente:4, modelo:'DragonEvolved', nome:'Dragão Ancião', desc:'Forma final do guardião do Coração: asas que apagam as tochas.', stats:[65,62,75,72,58,70, 36,9,'muito difícil (−30)',8,1000] }
+  { patente:1, modelo:'imp-sombrio', legado:true, nome:'Imp Soldado do Véu', desc:'Imp de coleira de espinhos e correntes, marcado pelo Círculo.', cor:0x8fa8c8, stats:[38,30,35,34,42,36, 9,2,'fácil (+10)',1,50] },
+  { patente:1, modelo:'puglin', legado:true, nome:'Puglin Soldado do Véu', desc:'Puglin treinado para segurar a fileira e não fugir primeiro.', cor:0xa8c890, acessorios:['ombreiras'], stats:[42,25,42,40,36,34, 11,2,'—',1,50] },
+  { patente:2, modelo:'imp', legado:true, nome:'Capitão Imp', desc:'Comanda o bando; enquanto ele cai, os menores hesitam.', cor:0xffd27a, acessorios:['chifres','ombreiras'], stats:[50,38,45,44,45,48, 14,4,'rotineiro (+0)',2,130] },
+  { patente:2, modelo:'puglin', legado:true, nome:'Capitão Puglin', desc:'Capitão de força bruta: quebra escudos e cobra obediência no porrete.', cor:0xc8a165, acessorios:['ombreiras','capa'], stats:[52,28,55,52,38,42, 17,3,'desafiador (−10)',2,130] },
+  { patente:3, modelo:'imp-sombrio', legado:true, nome:'General Imp do Véu', desc:'Tenente do Eco em carne e chifre; negocia antes de esmagar.', cor:0xb48ae0, acessorios:['chifres','ombreiras','capa','olhos'], stats:[58,48,58,56,48,60, 22,5,'difícil (−20)',5,350] },
+  { patente:3, modelo:'puglin', legado:true, nome:'General Puglin', desc:'Chefe de arco das ruínas: o bando inteiro marcha no ritmo dele.', cor:0x9b5a4a, acessorios:['ombreiras','capa','olhos'], stats:[60,35,65,60,42,55, 25,5,'difícil (−20)',4,350] },
+  { patente:4, modelo:'imp', legado:true, nome:'Lorde Demônio', desc:'O Eco de Thûl em forma física. Presença que testa a Vontade todo turno.', cor:0xb05048, emissivo:0x330a06, acessorios:['chifresGrandes','ombreiras','capa','olhos'], stats:[68,60,72,70,55,75, 34,8,'muito difícil (−30)',10,1000] },
+  { patente:4, modelo:'puglin', legado:true, nome:'Puglin Primordial', desc:'O primeiro puglin, antigo como as pedras mudas. Ninguém viu e contou.', cor:0x5a6e3a, emissivo:0x14240a, acessorios:['ombreiras','capa','olhos'], stats:[66,45,75,72,48,68, 36,7,'muito difícil (−30)',8,1000] }
 ];
 const HEROIS = [
-  { modelo:'Knight', nome:'Humano Guerreiro', sub:'Humano · Guerreiro', desc:'Espada, escudo e juramento ao Conselho.', altura:1.75, stats:[45,32,42,42,35,38, 13,4,'—',0,0] },
-  { modelo:'Rogue_Hooded', nome:'Elfo Patrulheiro', sub:'Elfo · Patrulheiro', desc:'Capuz, arco e séculos de estrada. (Modelo aproximado: sem elfo vestido gratuito.)', altura:1.8, cor:0xbfe3c0, stats:[40,50,32,35,48,42, 11,2,'—',0,0] },
-  { modelo:'Barbarian', nome:'Anão Guerreiro', sub:'Anão · Guerreiro', desc:'Baixo, largo e impossível de derrubar. (Porte ajustado por escala.)', altura:1.35, largura:1.18, stats:[48,25,50,52,30,45, 16,4,'—',0,0] },
-  { modelo:'Rogue', nome:'Hobbit Ladino', sub:'Hobbit · Ladino', desc:'Pés silenciosos e dedos rápidos; ninguém repara até sumir a chave.', altura:1.1, stats:[38,42,28,35,52,40, 10,1,'—',0,0] },
-  { modelo:'Mage', nome:'Meio-Elfo Mago', sub:'Meio-Elfo · Mago', desc:'Sangue de dois povos e o Eco sussurrando nos sonhos.', altura:1.78, cor:0xc9b8ff, mago:true, stats:[30,35,28,32,40,52, 10,1,'—',0,0] },
-  { modelo:'Mage', nome:'Humano Mago', sub:'Humano · Mago', desc:'Estudioso de Valfenda, cajado gasto de tanto apontar o caminho.', altura:1.72, mago:true, stats:[32,38,30,35,36,50, 11,1,'—',0,0] },
-  { modelo:'Mage', nome:'Curandeiro', sub:'Humano · Curandeiro', desc:'Fecha feridas e segura a alma no corpo mais um turno.', altura:1.7, cor:0xffe9b8, mago:true, stats:[35,30,32,38,38,48, 12,2,'—',0,0] }
+  { modelo:'humano-guerreiro', nome:'Humano Guerreiro', sub:'Humano · Guerreiro', desc:'Traje de patrulha reforçado, clava de guerra e juramento ao Conselho.', altura:1.78, cor:0xa8bfd4, stats:[45,32,42,42,35,38, 13,4,'—',0,0] },
+  { modelo:'elfo-patrulheiro', nome:'Elfo Patrulheiro', sub:'Elfo · Patrulheiro', desc:'Orelhas pontudas sob o capuz, séculos de estrada e olhos que não piscam.', altura:1.82, stats:[40,50,32,35,48,42, 11,2,'—',0,0] },
+  { modelo:'humano-guerreiro', nome:'Anão Guerreiro', sub:'Anão · Guerreiro', desc:'Baixo, largo e impossível de derrubar. (Porte ajustado por escala; sem anão gratuito no kit.)', altura:1.38, largura:1.3, cor:0xd8a878, stats:[48,25,50,52,30,45, 16,4,'—',0,0] },
+  { modelo:'hobbit-ladino', nome:'Hobbit Ladino', sub:'Hobbit · Ladino', desc:'Capuz, pés silenciosos e dedos rápidos; ninguém repara até sumir a chave.', altura:1.12, cor:0xc8e0a8, stats:[38,42,28,35,52,40, 10,1,'—',0,0] },
+  { modelo:'meio-elfo-mago', nome:'Meio-Elfo Mago', sub:'Meio-Elfo · Mago', desc:'Sangue de dois povos, cajado gasto e o Eco sussurrando nos sonhos.', altura:1.78, cor:0xb8a8e8, mago:true, stats:[30,35,28,32,40,52, 10,1,'—',0,0] },
+  { modelo:'humano-mago', nome:'Humano Mago', sub:'Humano · Mago', desc:'Estudioso de Valfenda, capuz levantado contra o vento das ruínas.', altura:1.75, cor:0x7a9cc8, mago:true, stats:[32,38,30,35,36,50, 11,1,'—',0,0] },
+  { modelo:'curandeiro', nome:'Curandeiro', sub:'Humano · Curandeiro', desc:'Fecha feridas e segura a alma no corpo mais um turno.', altura:1.7, cor:0xffe2b0, mago:true, stats:[35,30,32,38,38,48, 12,2,'—',0,0] }
 ];
 
 const estado = document.getElementById('estado');
@@ -246,15 +241,81 @@ function ficha(item, sub) {
     (s[10] ? `<br>Medo <b>${s[8]}</b> · Corrupção <b>+${s[9]}</b> · XP <b>${s[10]}</b>` : '');
 }
 
-function carregarLegado() {
-  return new Promise((resolve, reject) => {
-    if (legadoCarregado) return resolve();
-    const sc = document.createElement('script');
-    sc.src = './modelos3d.js';
-    sc.onload = () => { legadoCarregado = true; resolve(); };
-    sc.onerror = reject;
-    document.head.appendChild(sc);
-  });
+const scriptsCarregados = {};
+function carregarScript(src) {
+  if (!scriptsCarregados[src]) {
+    scriptsCarregados[src] = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = src;
+      sc.onload = resolve;
+      sc.onerror = reject;
+      document.head.appendChild(sc);
+    });
+  }
+  return scriptsCarregados[src];
+}
+async function fonteModelo(item) {
+  if (item.legado) {
+    await carregarScript('./modelos3d.js');
+    return window.MODELOS_3D.find(m => m.id === item.modelo).src;
+  }
+  await carregarScript('./heroi-' + item.modelo + '.js');
+  return window.HEROI_MODELOS[item.modelo];
+}
+
+// Acessórios de patente construídos por código, seguindo os ossos.
+let acessoriosAtuais = [];
+function limparAcessorios() {
+  for (const a of acessoriosAtuais) scene.remove(a.obj);
+  acessoriosAtuais = [];
+}
+function montarAcessorios(item, escala) {
+  limparAcessorios();
+  if (!item.acessorios || !atual) return;
+  const osso = nome => atual.getObjectByName(nome);
+  const metal = new THREE.MeshStandardMaterial({ color:0x6e5636, roughness:0.6, metalness:0.4 });
+  const ossoMat = new THREE.MeshStandardMaterial({ color:0xe8dcc0, roughness:0.7 });
+  const capaMat = new THREE.MeshStandardMaterial({ color:0x35101a, roughness:0.95, side:THREE.DoubleSide });
+  const olhoMat = new THREE.MeshBasicMaterial({ color:0xffa028 });
+  const add = (obj, bone, offset) => {
+    obj.scale.multiplyScalar(escala);
+    scene.add(obj);
+    acessoriosAtuais.push({ obj, bone, offset, escala });
+  };
+  for (const tipo of item.acessorios) {
+    if (tipo === 'chifres' || tipo === 'chifresGrandes') {
+      const g = tipo === 'chifresGrandes' ? 1.35 : 0.85;
+      for (const lado of [-1, 1]) {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.038 * g, 0.27 * g, 10), ossoMat);
+        cone.rotation.z = -lado * 0.38;
+        cone.rotation.x = -0.25;
+        add(cone, osso('Head'), new THREE.Vector3(lado * 0.1, 0.21, -0.03));
+      }
+    } else if (tipo === 'ombreiras') {
+      for (const nome of ['upperarm_l', 'upperarm_r']) {
+        const omb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 12), metal);
+        omb.scale.set(1.15, 0.55, 1.15);
+        add(omb, osso(nome), new THREE.Vector3(0, 0.05, 0));
+      }
+    } else if (tipo === 'capa') {
+      const capa = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.05, 1, 4), capaMat);
+      capa.rotation.x = 0.16;
+      add(capa, osso('spine_03'), new THREE.Vector3(0, -0.4, -0.26));
+    } else if (tipo === 'olhos') {
+      for (const lado of [-1, 1]) {
+        const olho = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), olhoMat);
+        add(olho, osso('Head'), new THREE.Vector3(lado * 0.055, 0.04, 0.17));
+      }
+    }
+  }
+}
+const _v = new THREE.Vector3();
+function atualizarAcessorios() {
+  for (const a of acessoriosAtuais) {
+    if (!a.bone) continue;
+    a.bone.getWorldPosition(_v);
+    a.obj.position.copy(_v).addScaledVector(a.offset, a.escala);
+  }
 }
 
 async function mostrar(item, botao) {
@@ -268,32 +329,28 @@ async function mostrar(item, botao) {
   aura.color.set(corAura);
   ficha(item, ehMonstro ? 'Patente ' + PATENTES[item.patente][0] : item.sub);
   try {
-    let src;
-    if (item.legado) {
-      await carregarLegado();
-      src = window.MODELOS_3D.find(m => m.id === item.modelo).src;
-    } else {
-      src = window.BESTIARIO_MODELOS[item.modelo].src;
-    }
+    const src = await fonteModelo(item);
     loader.load(src, gltf => {
       if (atual) scene.remove(atual);
       atual = gltf.scene;
-      if (item.cor) atual.traverse(o => {
-        if (o.isMesh && o.material && o.material.color) {
+      atual.traverse(o => {
+        if (o.isMesh && item.ocultar && item.ocultar.test(o.name)) o.visible = false;
+        if (o.isMesh && o.material && o.material.color && (item.cor || item.emissivo)) {
           o.material = o.material.clone();
-          o.material.color.multiply(new THREE.Color(item.cor));
+          if (item.cor) o.material.color.multiply(new THREE.Color(item.cor));
+          if (item.emissivo && o.material.emissive) o.material.emissive.set(item.emissivo);
         }
       });
       const caixa = new THREE.Box3().setFromObject(atual);
       const tam = caixa.getSize(new THREE.Vector3());
       const centro = caixa.getCenter(new THREE.Vector3());
-      const escala = alturaAlvo / Math.max(tam.y, 0.001);
+      const alturaNativa = item.modelo === 'puglin' ? 1.45 : tam.y;
+      const escala = alturaAlvo / Math.max(alturaNativa, 0.001);
       atual.scale.set(escala * (item.largura || 1), escala, escala * (item.largura || 1));
       atual.position.set(-centro.x * escala * (item.largura || 1), -caixa.min.y * escala, -centro.z * escala * (item.largura || 1));
       scene.add(atual);
-      const clipes = item.legado
-        ? Object.values(clipesUAL || {})
-        : gltf.animations;
+      montarAcessorios(item, escala);
+      const clipes = Object.values(clipesUAL || {});
       if (clipes.length) prepararAcoes(clipes, item.mago);
       const dist = alturaAlvo * (camera.aspect < 1 ? 3.6 : 2.05);
       controls.target.set(0, alturaAlvo * 0.45, 0);
@@ -317,12 +374,13 @@ async function mostrar(item, botao) {
 
 function montarLista(monstros) {
   listaEl.innerHTML = '';
-  let primeiro = null;
+  let primeiro = null, numero = 0;
   const addItem = item => {
+    numero++;
     const b = document.createElement('button');
     b.className = 'btn item';
     b.dataset.nome = item.nome;
-    b.innerHTML = item.nome + '<small>' +
+    b.innerHTML = numero + '. ' + item.nome + '<small>' +
       (item.patente !== undefined ? 'Ferimentos ' + item.stats[6] + ' · XP ' + item.stats[10] : item.sub) + '</small>';
     b.onclick = () => mostrar(item, b);
     listaEl.appendChild(b);
@@ -357,6 +415,7 @@ const relogio = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = relogio.getDelta();
   if (mixer) mixer.update(dt);
+  atualizarAcessorios();
   controls.update();
   renderer.render(scene, camera);
 });
