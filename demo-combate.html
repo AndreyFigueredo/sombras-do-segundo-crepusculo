@@ -150,15 +150,15 @@ async function carregarPartes(nome,total,altura){
  let b64='';
  for(let i=1;i<=total;i++){
   document.getElementById('carregando').textContent='Carregando combatentes… '+nome+' '+i+'/'+total;
-  await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='demo-'+nome+'-'+i+'.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
-  b64+=window.__DEMO_PARTES[nome+'-'+i]; delete window.__DEMO_PARTES[nome+'-'+i];
+  await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='modelo-'+nome+'-'+i+'.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+  b64+=window.HEROI_PARTES[nome][i-1];
  }
  return carregar(b64,altura);
 }
 
 (async()=>{
  try{
-  [heroi,monstro]=await Promise.all([carregarPartes('skoll',MODELO_SKOLL_PARTES,1.95),carregarPartes('chefe',MODELO_CHEFE_PARTES,2.5)]);
+  [heroi,monstro]=await Promise.all([carregarPartes('skoll',MODELO_SKOLL_PARTES,1.95),carregarPartes('chefe-esqueleto',MODELO_CHEFE_PARTES,2.5)]);
   heroi.grupo.position.set(-2.05,0,0); heroi.grupo.rotation.y=Math.PI/2;   // de frente para o monstro
   monstro.grupo.position.set(2.05,0,0); monstro.grupo.rotation.y=-Math.PI/2; // de frente para o herói
   monstro.obj.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){o.material=o.material.clone();o.material.emissive=new THREE.Color(0x2a0f08);}});

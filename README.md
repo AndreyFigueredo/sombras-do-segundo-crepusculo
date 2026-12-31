@@ -101,9 +101,9 @@ game.js                     lógica d100: testes, graus, Destino, combate, salva
 assets.js                   capa do jogo embutida em base64
 audio.js                    narrações embutidas em base64 (carrega em 2º plano)
 README.md                   este arquivo
-bestiario.html              bestiário 3D (monstros por patente, heróis)
-modelos3d.js                Imp/Puglin/Imp Sombrio em base64 (Quaternius, QAL)
-heroi-*.js                  heróis 3D compostos, carga sob demanda
+bestiario.html              bestiário 3D (17 modelos da biblioteca)
+modelos3d.js                Imp das Ruínas em base64 (Quaternius, QAL)
+modelo-*.js / heroi-*.js    modelos 3D em partes base64, carga sob demanda
 animacoes3d.js              clipes da Universal Animation Library (CC0)
 three.module.min.js         three.js embutido (MIT) + GLTFLoader.js,
                             OrbitControls.js, BufferGeometryUtils.js
@@ -123,46 +123,27 @@ Mantidos de propósito, marcados como futuro no código: combate brutal d100
 e cenas da Sessão 1 completa (Etapa 2+), talentos/avanços (Etapa 3) e as
 9 narrações (todas referenciadas em `data.js`/`game.js`).
 
-## Bestiário por patente (padrão visual único)
+## Bestiário (biblioteca de modelos)
 
-Botão **📖 Bestiário** na tela inicial abre `bestiario.html`: lista numerada de
-monstros nas patentes I Sombra Menor → V Lorde Demônio e heróis por
-raça/carreira, com modelo 3D giratório, animações parado/atacar/apanhar/morrer
-e ficha d100. **Um único padrão visual**, aprovado pelo Andrey: os bonecos
-Imp e Puglin do Bestiary (bem definidos e acabados). Modelos de outro padrão
-(Ultimate Monsters e KayKit, usados numa primeira versão) foram descartados,
-assim como a antiga página de Teste 3D.
+Botão **📖 Bestiário** na tela inicial abre `bestiario.html`: os **17 modelos
+da biblioteca** aprovada pelo Andrey em 2026-12-31 (8 heróis, 9 monstros),
+sem repetidos — os heróis Quaternius e as variantes Imp/Puglin por patente
+foram descartados; só o **Imp das Ruínas** ficou. Patente/papel de cada um
+está **[definir]**. Cada ficha mostra selo de movimento (✅ animado /
+🟡 1 animação / ⚠️ sem movimento — riggar), alertas de asset de outro jogo
+(Argus, Esqueleto de Fogo, Patrick), licença/crédito e ficha d100.
+Animados têm botões parado/atacar/apanhar/morrer; sem rig, o modelo gira.
 
-- **Monstros:** só Imp e Puglin (e a variação Imp Sombrio), diferenciados por
-  patente com escala crescente (1,15 → 3,15), cor, correntes/coleira de
-  espinhos do próprio modelo e acessórios por código que seguem os ossos
-  (chifres, ombreiras, capa, olhos brilhantes). Fonte: **Bestiary — Dungeon
-  Monsters Kit** (Quaternius, parte gratuita Standard, licença **QAL v1.0**:
-  uso gratuito no jogo, sem redistribuir os modelos soltos), em
-  `modelos3d.js`, carregado sob demanda.
-- **Heróis:** compostos no mesmo padrão e rig — corpo de **Universal Base
-  Characters** (humano, CC0) ou **Characters: Fantasy Races** (elfo, QAL),
-  vestido com **Modular Character Outfits: Fantasy** (trajes de patrulheiro e
-  camponês, CC0) e arma do Bestiary (clava do Imp, porrete do Puglin como
-  cajado). Arquivos `heroi-*.js` em base64, um por modelo, carregados só ao
-  selecionar. Anão e hobbit são porte por escala (o kit gratuito não traz
-  anão/hobbit); o Anão Guerreiro reaproveita o modelo do Humano Guerreiro.
-- **Durnhelm, o Anão da Lanterna** (herói, Guardião das Ruínas): modelo
-  **DURNHELM // The Gravefire Lanternkeeper, Atahan3D, CC BY 4.0
-  (Sketchfab)**, otimizado para web e riggado com o esqueleto universal
-  ajustado às proporções de anão, com animações parado/atacar/apanhar/morrer
-  (retarget da Universal Animation Library) embutidas no GLB. Base64 em
-  3 partes `heroi-durnhelm-anao-1/2/3.js`, carga sob demanda. É o padrão de
-  detalhe aprovado pelo Andrey para as criações.
-- **Animações:** Universal Animation Library (Quaternius, CC0) em
-  `animacoes3d.js`; todos os modelos compartilham o mesmo rig humanoide.
+- Modelos em base64 dividido em partes `modelo-<slug>-N.js` (carga sob
+  demanda); Durnhelm em `heroi-durnhelm-anao-1/2/3.js`; Imp em
+  `modelos3d.js` com animações da Universal Animation Library (CC0).
+- **Durnhelm, o Anão da Lanterna**: DURNHELM // The Gravefire Lanternkeeper,
+  Atahan3D, CC BY 4.0 (Sketchfab) — padrão de detalhe aprovado. Rig com
+  esqueleto universal ajustado a anão e animações contidas
+  parado/atacar/apanhar/morrer.
+- Créditos CC BY: Skoll (Witsanu Superball), Massa de Carne Viva (Yury
+  Misiyuk), Chefe Esqueleto (Vasian-Digital3D), Patrick (tamko_dmitry),
+  Esqueleto de Fogo (Gojiram), Argus (Otherspectre). Druida/Mago Elfo CC0
+  (noobozkurt). Tripo plano grátis (não comercial): Cavaleiro Esqueleto,
+  Cavaleiro Leão, Patrulheiro/General Lobo, Assassina Elfa Negra.
 - Visualizador com **three.js 0.170.0 embutido** (MIT), sem CDN.
-
-### Trocar/adicionar modelos
-
-1. Baixe da fonte oficial gratuita e confira a licença na página do pacote.
-2. Otimize o GLB (texturas WebP, geometria enxugada) e converta para base64
-   num arquivo `heroi-<id>.js` definindo `window.HEROI_MODELOS['<id>']`, ou
-   adicione em `window.MODELOS_3D` no `modelos3d.js` para monstros.
-3. Adicione a entrada numerada em `MONSTROS`/`HEROIS` no `bestiario.html`
-   (patente/raça, cor, acessórios, ficha). Descarte o que sair de uso.
