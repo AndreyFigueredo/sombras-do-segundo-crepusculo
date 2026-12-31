@@ -182,7 +182,6 @@ scene.add(anel);
 
 const loader = new GLTFLoader();
 let atual = null, mixer = null, acoes = {}, acaoAtual = null;
-let semRigAtual = false, baseY = 0;
 let animEscolhida = 'parado', clipesUAL = null, legadoCarregado = false;
 window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0 };
 
@@ -219,7 +218,6 @@ function prepararAcoes(clipes, mago) {
   tocar(animEscolhida === 'morrer' ? 'parado' : animEscolhida, false);
 }
 function tocar(id, doUsuario) {
-  if (semRigAtual) id = 'parado'; // sem rig: só balanço leve por código
   if (doUsuario) animEscolhida = id;
   document.querySelectorAll('#acoes .btn').forEach(b =>
     b.classList.toggle('ativo', b.dataset.anim === id));
@@ -362,17 +360,8 @@ async function mostrar(item, botao) {
       atual.position.set(-centro.x * escala * (item.largura || 1), -caixa.min.y * escala, -centro.z * escala * (item.largura || 1));
       scene.add(atual);
       montarAcessorios(item, escala);
-      semRigAtual = !!item.semRig;
-      baseY = atual.position.y;
-      // Sem rig não há atacar/apanhar/morrer de verdade: esconde os botões.
-      document.querySelectorAll('#acoes .btn').forEach(b => {
-        b.style.display = (semRigAtual && b.dataset.anim !== 'parado') ? 'none' : '';
-      });
-      if (semRigAtual) {
-        mixer = null; acoes = {}; acaoAtual = null;
-        tocar('parado', false);
-        window.__bestiario.animacao = 'parado (balanco leve)';
-      } else if (item.animacoesProprias && gltf.animations.length) {
+      document.querySelectorAll('#acoes .btn').forEach(b => { b.style.display = ''; });
+      if (item.animacoesProprias && gltf.animations.length) {
         // rig próprio: animações embutidas no GLB (retarget da UAL)
         prepararAcoes(gltf.animations, item.mago);
       } else {
@@ -442,11 +431,6 @@ const relogio = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = relogio.getDelta();
   if (mixer) mixer.update(dt);
-  if (semRigAtual && atual) { // respiração/balanço leve, sem fingir animação de rig
-    const t = relogio.elapsedTime;
-    atual.position.y = baseY + Math.sin(t * 1.6) * 0.012;
-    atual.rotation.z = Math.sin(t * 0.8) * 0.008;
-  }
   atualizarAcessorios();
   controls.update();
   renderer.render(scene, camera);
