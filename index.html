@@ -265,7 +265,7 @@ function prepararAcoes(clipes) {
     if (clipe) acoes[id] = mixer.clipAction(clipe);
   }
   mixer.addEventListener('finished', e => {
-    if (e.action === acoes.atacar || e.action === acoes.apanhar) tocar('parado', false);
+    if ((e.action === acoes.atacar || e.action === acoes.apanhar) && acaoAtual === e.action) tocar('parado', false);
   });
   acaoAtual = null;
   document.querySelectorAll('#acoes .btn').forEach(b => { b.disabled = !acoes[b.dataset.anim]; });
