@@ -67,7 +67,7 @@
 <body>
 <div id="app">
   <aside id="painel">
-    <h1>⚔️ Heróis e Monstros<small>17 modelos · foco em animação · patente/papel a definir<br>arraste o modelo para girar</small></h1>
+    <h1>⚔️ Heróis e Monstros<small>27 modelos · foco em animação · patente/papel a definir<br>arraste o modelo para girar</small></h1>
     <a class="btn voltar" href="./demo-combate.html">⚔️ Demo de combate</a>
     <nav class="abas">
       <button class="btn ativo" id="abaHerois">⚔️ Heróis</button>
@@ -102,7 +102,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from './GLTFLoader.js';
 import { OrbitControls } from './OrbitControls.js';
 
-// Biblioteca de modelos (seleção do Andrey, 2026-12-31): 17 modelos, sem
+// Biblioteca de modelos (seleção do Andrey, 2026-12-31): 27 modelos (17 + 10 Meshy 2027-01-01), sem
 // repetidos Quaternius — só o Imp das Ruínas ficou. Patente/papel [definir].
 // stats: [Armas, Tiro, Força, Resistência, Agilidade, Vontade, Ferimentos, armadura]
 // movimento: 'animado' | 'parcial' | 'sem' (sem rig/animação — fila de riggar)
@@ -136,6 +136,18 @@ const HEROIS = [
     sub:'Heroína assassina — papel [definir]', altura:1.78, movimento:'animado',
     desc:'Capuz, trança e silhueta de lâmina: ninguém repara até ser tarde.',
     credito:'Gerado no Tripo (plano grátis, não comercial)', stats:[55,48,38,40,60,45,15,3] },
+  { modelo:'cavaleiro-armadura', partes:3, nome:'Cavaleiro de Armadura',
+    sub:'Herói jogável sugerido — patente [definir]', altura:1.9, movimento:'animado',
+    desc:'Armadura de placas completa e saia vermelha; a espada fica na bainha e o ataque é o gesto de mão vazia.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[55,30,52,54,38,50,20,6] },
+  { modelo:'feiticeira-armadura', partes:3, nome:'Feiticeira de Armadura',
+    sub:'Heroína jogável sugerida — patente [definir]', altura:1.78, movimento:'animado',
+    desc:'Armadura leve, saia verde-azulada e cajado com cristal violeta.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[38,45,34,42,44,58,15,4] },
+  { modelo:'halfling-batedor', partes:4, nome:'Halfling Batedor',
+    sub:'Herói jogável sugerido — patente [definir]', altura:1.15, movimento:'animado',
+    desc:'Batedor pequeno e rápido de adaga/espada curta — sem arco.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[45,50,32,38,58,42,13,2] },
 ];
 const MONSTROS = [
   { modelo:'imp', legado:true, nome:'Imp das Ruínas',
@@ -185,7 +197,35 @@ const MONSTROS = [
   { modelo:'skoll', partes:5, nome:'Skoll',
     sub:'Monstro lobo de duas cabeças — patente [definir]', altura:1.95, movimento:'animado',
     desc:'Metade branco, metade preto com dourado. Duas cabeças, uma só fome.',
-    credito:'Modelo: Skoll, Witsanu Superball, CC BY 4.0 (Sketchfab)', stats:[58,25,62,55,55,50,24,3] }
+    credito:'Modelo: Skoll, Witsanu Superball, CC BY 4.0 (Sketchfab)', stats:[58,25,62,55,55,50,24,3] },
+  { modelo:'goblin-presa-ferro', partes:3, nome:'Goblin Presa de Ferro',
+    sub:'Capitão de bando sugerido — patente [definir]', altura:1.48, movimento:'animado',
+    desc:'Goblin de armadura e espada, pronto para liderar o bando na frente.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[48,40,42,44,52,38,16,3] },
+  { modelo:'vampira-maga', partes:3, nome:'Vampira Maga',
+    sub:'Capitã sugerida — patente [definir]', altura:1.75, movimento:'animado',
+    desc:'Vestido vinho, pele pálida e magia vermelha nas mãos erguidas.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[42,55,38,44,52,60,18,2] },
+  { modelo:'troll-gelo', partes:3, nome:'Troll do Gelo',
+    sub:'Capitão bruto sugerido — patente [definir]', altura:2.0, distanciaRetrato:1.45, movimento:'animado',
+    desc:'Massa azulada de espinhos de gelo e garras enormes — sem clava, bate com as próprias mãos.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[58,20,68,62,32,38,30,4] },
+  { modelo:'espreitador-oco', partes:2, nome:'Espreitador Oco',
+    sub:'Capitão sugerido — patente [definir]', altura:1.9, movimento:'animado',
+    desc:'Figura pálida e esguia de braços longos e garras; aparece onde ninguém olha.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[54,30,48,42,60,45,18,1] },
+  { modelo:'lich-arquivista', partes:4, nome:'Lich Arquivista',
+    sub:'Capitão sugerido — patente [definir]', altura:1.95, movimento:'animado',
+    desc:'Manto roxo esfarrapado, cajado torto e chama verde-espectral sobre o grimório.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[45,60,36,48,40,65,22,3] },
+  { modelo:'arauto-carmesim', partes:3, nome:'Arauto Carmesim',
+    sub:'General/chefão sugerido — patente [definir]', altura:2.45, movimento:'animado',
+    desc:'Cultista encapuzado de manto vermelho e chifres, com cajado de chama carmesim — sem asas.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[50,62,44,54,42,68,28,4] },
+  { modelo:'aranha-gigante', partes:2, nome:'Aranha Gigante',
+    sub:'Chefão sugerido — patente [definir]', altura:1.19, distancia:1.7, distanciaRetrato:1.2, movimento:'animado',
+    desc:'Corpo negro com marca vermelha, olhos rubros e pernas que cobrem o caminho inteiro.',
+    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[60,35,62,58,55,42,32,4] },
 ];
 
 const estado = document.getElementById('estado');
@@ -237,7 +277,7 @@ scene.add(anel);
 const loader = new GLTFLoader();
 let atual = null, mixer = null, acoes = {}, acaoAtual = null;
 let animEscolhida = 'parado', clipesUAL = null;
-window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0, total:17 };
+window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0, total:27 };
 
 loader.load(window.ANIMACOES_3D_SRC, gltf => {
   clipesUAL = {};
@@ -334,7 +374,9 @@ async function fonteModelo(item) {
   return 'data:model/gltf-binary;base64,' + window.HEROI_PARTES[item.modelo].join('');
 }
 
+let pedidoModelo = 0;
 async function mostrar(item, botao) {
+  const meuPedido = ++pedidoModelo;
   document.querySelectorAll('.item').forEach(b => b.classList.toggle('ativo', b === botao));
   estado.textContent = 'Carregando ' + item.nome + '…';
   estado.style.display = 'flex';
@@ -342,6 +384,7 @@ async function mostrar(item, botao) {
   try {
     const src = await fonteModelo(item);
     loader.load(src, gltf => {
+      if (meuPedido !== pedidoModelo) return; // clique mais novo venceu
       if (atual) scene.remove(atual);
       atual = gltf.scene;
       atual.traverse(o => {
@@ -362,7 +405,8 @@ async function mostrar(item, botao) {
         mixer = null; acoes = {}; acaoAtual = null;
         document.querySelectorAll('#acoes .btn').forEach(b => { b.disabled = true; });
       }
-      const dist = item.altura * (camera.aspect < 1 ? 4.2 : 2.75);
+      const dist = item.altura * (camera.aspect < 1 ? 4.2 : 2.75) *
+        ((camera.aspect < 1 ? item.distanciaRetrato : item.distancia) || item.distancia || 1);
       controls.target.set(0, item.altura * 0.45, 0);
       camera.position.set(dist * 0.5, item.altura * 0.62, dist * 0.86);
       controls.autoRotate = true;
@@ -372,11 +416,13 @@ async function mostrar(item, botao) {
       window.__bestiario.altura = item.altura;
       window.__bestiario.erro = null;
     }, undefined, err => {
+      if (meuPedido !== pedidoModelo) return;
       estado.textContent = 'Não consegui carregar o modelo 3D neste aparelho.';
       window.__bestiario.pronto = false;
       window.__bestiario.erro = String(err);
     });
   } catch (err) {
+    if (meuPedido !== pedidoModelo) return;
     estado.textContent = 'Não consegui carregar o modelo 3D neste aparelho.';
     window.__bestiario.erro = String(err);
   }
