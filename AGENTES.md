@@ -28,5 +28,8 @@ d100 estilo Dark Heresy, mesma jogabilidade, tudo original.
   (este arquivo + BIBLIOTECA.md + ficha de cada modelo).
 - Humano no loop: Andrey valida jogabilidade e feeling na mão; cada etapa
   só avança com aprovação dele. Testar antes de entregar.
+- REGRA (Andrey, 2026-12-31): sempre pedir pra alguém revisar depois que
+  estiver pronto, pra não ter erros — toda entrega passa por QA/Revisor
+  separado do autor antes de ir pro Andrey, sem exceção.
 - Descartar o que não for mais usado. Sem pagar por modelos/ferramentas.
 - Modelo tem que ter movimento: parado, atacar, apanhar, morrer.
