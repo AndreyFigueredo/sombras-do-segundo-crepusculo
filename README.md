@@ -6,17 +6,17 @@ de história/jogo (Etapa 1) foi excluída do repositório
 sem backup (decisão do Andrey).
 
 Abra o link do GitHub Pages no celular: a página principal é **Heróis e
-Monstros** (`index.html` / `bestiario.html`), com os **27 modelos** da
-biblioteca — **10 heróis** (Durnhelm, Cavaleiro Leão, Patrulheiro Lobo,
+Monstros** (`index.html` / `bestiario.html`), com os **25 modelos** da
+biblioteca — **8 heróis** (Durnhelm, Cavaleiro Leão, Patrulheiro Lobo,
 General Lobo, Druida Elfo, Mago Elfo, Assassina Elfa Negra, Cavaleiro de
-Armadura, Feiticeira de Armadura, Halfling Batedor) e **17 monstros**
+Armadura) e **17 monstros**
 (Imp das Ruínas, Cavaleiro Esqueleto, Chefe Esqueleto, Massa de Carne
 Viva, Patrick, Guerreiro Lobisomem, Dragão, Esqueleto de Fogo, Argus,
 **Skoll — monstro, não herói**, Goblin Presa de Ferro, Vampira Maga,
 Troll do Gelo, Espreitador Oco, Lich Arquivista, Arauto Carmesim e
 Aranha Gigante).
 
-**Todos os 27 estão animados**: parado / atacar / apanhar / morrer, com
+**Todos os 25 estão animados**: parado / atacar / apanhar / morrer, com
 botões na tela e girar/zoom arrastando. Patente/papel de cada um está
 **[definir]**. Demo de combate em `demo-combate.html` (Skoll × Chefe
 Esqueleto).
@@ -35,6 +35,6 @@ Esqueleto).
   (noobozkurt). Tripo plano grátis (não comercial): Cavaleiro Esqueleto,
   Cavaleiro Leão, Patrulheiro/General Lobo, Assassina Elfa Negra.
   Alertas: Argus e Esqueleto de Fogo são assets de outros jogos; Patrick
-  lembra personagem de desenho. Os 10 novos: Gerado via Meshy Remix
+  lembra personagem de desenho. Os 8 novos restantes: Gerado via Meshy Remix
   (Meshy 6 Lite) — licença a conferir antes de uso comercial.
 - Visualizador com **three.js 0.170.0 embutido** (MIT), sem CDN.

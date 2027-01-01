@@ -67,7 +67,7 @@
 <body>
 <div id="app">
   <aside id="painel">
-    <h1>⚔️ Heróis e Monstros<small>27 modelos · foco em animação · patente/papel a definir<br>arraste o modelo para girar</small></h1>
+    <h1>⚔️ Heróis e Monstros<small>25 modelos · foco em animação · patente/papel a definir<br>arraste o modelo para girar</small></h1>
     <a class="btn voltar" href="./demo-combate.html">⚔️ Demo de combate</a>
     <nav class="abas">
       <button class="btn ativo" id="abaHerois">⚔️ Heróis</button>
@@ -102,7 +102,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from './GLTFLoader.js';
 import { OrbitControls } from './OrbitControls.js';
 
-// Biblioteca de modelos (seleção do Andrey, 2026-12-31): 27 modelos (17 + 10 Meshy 2027-01-01), sem
+// Biblioteca de modelos (seleção do Andrey, 2026-12-31): 25 modelos (8 heróis + 17 monstros; Feiticeira e Halfling excluídos por Andrey em 2027-01-01), sem
 // repetidos Quaternius — só o Imp das Ruínas ficou. Patente/papel [definir].
 // stats: [Armas, Tiro, Força, Resistência, Agilidade, Vontade, Ferimentos, armadura]
 // movimento: 'animado' | 'parcial' | 'sem' (sem rig/animação — fila de riggar)
@@ -140,14 +140,6 @@ const HEROIS = [
     sub:'Herói jogável sugerido — patente [definir]', altura:1.9, movimento:'animado',
     desc:'Armadura de placas completa e saia vermelha; a espada fica na bainha e o ataque é o gesto de mão vazia.',
     credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[55,30,52,54,38,50,20,6] },
-  { modelo:'feiticeira-armadura', partes:3, nome:'Feiticeira de Armadura',
-    sub:'Heroína jogável sugerida — patente [definir]', altura:1.78, movimento:'animado',
-    desc:'Armadura leve, saia verde-azulada e cajado com cristal violeta.',
-    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[38,45,34,42,44,58,15,4] },
-  { modelo:'halfling-batedor', partes:4, nome:'Halfling Batedor',
-    sub:'Herói jogável sugerido — patente [definir]', altura:1.15, movimento:'animado',
-    desc:'Batedor pequeno e rápido de adaga/espada curta — sem arco.',
-    credito:'Gerado via Meshy Remix (Meshy 6 Lite) — licença a conferir antes de uso comercial', stats:[45,50,32,38,58,42,13,2] },
 ];
 const MONSTROS = [
   { modelo:'imp', legado:true, nome:'Imp das Ruínas',
@@ -277,7 +269,7 @@ scene.add(anel);
 const loader = new GLTFLoader();
 let atual = null, mixer = null, acoes = {}, acaoAtual = null;
 let animEscolhida = 'parado', clipesUAL = null;
-window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0, total:27 };
+window.__bestiario = { pronto:false, atual:null, animacao:null, erro:null, altura:0, total:25 };
 
 loader.load(window.ANIMACOES_3D_SRC, gltf => {
   clipesUAL = {};
